@@ -1,7 +1,7 @@
 {
   "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
   "category": "Blog",
-  "deployed_at": "2026-12-16T07:17:40.456722+00:00",
+  "deployed_at": "2026-12-16T07:50:27.497891+00:00",
   "source": "revenue_engine_v2",
   "status": "deployed"
 }
