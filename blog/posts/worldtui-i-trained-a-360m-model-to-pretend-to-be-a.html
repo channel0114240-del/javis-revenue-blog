@@ -31,128 +31,49 @@
 <header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
 <div class="read-progress" data-javis-design id="javisRP"></div>
 
-<div class="crumb"><a href="/javis-revenue-blog/blog/">홈</a> › <span>WorldTUI: I trained a 360M model to pretend to be a terminal</span></div><div class="meta-line" data-javis-meta><span>✍ JAVIS</span><span>📅 2026-10-23</span><span>⏱ 5분 읽기</span></div>
-<details class="toc" data-javis-design><summary>목차</summary><ol><li>📋 요약</li><li>📈 시장 기회 분석</li><li>🚀 실행 전략</li><li>💡 핵심 인사이트</li><li>🔍 키워드</li><li>📚 참고 자료</li></ol></details><h1>WorldTUI: I trained a 360M model to pretend to be a terminal</h1>
-<blockquote>출처: https://simedw.com/2026/10/21/world-model-terminal/ | 트렌드 점수: 570 points | 수익 등급: A</blockquote>
-
-<h2>📋 요약</h2>
-<p>이 글은 HN 커뮤니티에서 발견된 수익 기회를 분석한 것입니다. 트렌드 점수 570점을 기반으로 한 시장 검증 결과이며, AI_Service 모델을 통한 수익화 전략을 제시합니다. JAVIS Revenue Engine v2가 자동으로 생성한 콘텐츠입니다.</p>
-
-<h2>📈 시장 기회 분석</h2>
-<h3>트렌드 강도</h3>
-<p>현재 이 주제는 570 포인트의 관심을 받고 있습니다. 이는 다음을 의미합니다:</p>
-<ul>
-<li><strong>높은 관심도</strong>: 커뮤니티 내 활발한 논의가 진행 중</li>
-<li><strong>검증된 수요</strong>: 실제 사용자들의 반응이 긍정적</li>
-<li><strong>시장 성숙</strong>: 유사 제품/서비스 다수 존재 → 경쟁 환경 형성</li>
-</ul>
-
-<h3>시장 규모 추정</h3>
-<table>
-<tr><th>지표</th><th>수치</th><th>비고</th></tr>
-<tr><td>트렌드 점수</td><td>570 points</td><td>HN 커뮤니티 기반</td></tr>
-<tr><td>수익 모델</td><td>AI_Service</td><td>A 등급</td></tr>
-<tr><td>추정 RPM</td><td>$20/1000 views</td><td>보수적 추정치</td></tr>
-<tr><td>실행 가능성</td><td>높음</td><td>자동화 가능</td></tr>
+<h2>WorldTUI: 터미널을 모사하는 360M 모델의 등장</h2>
+Simon Edwardsson이 개발하여 공개한 WorldTUI는 3.6억 개의 파라미터를 가진 언어 모델을 파인튜닝하여 터미널처럼 작동하도록 만든 프로젝트입니다. 실제 셸이나 파일시스템이 백엔드에 존재하지 않으며, 사용자가 키를 누를 때마다 모델이 화면이 어떻게 변해야 하는지 예측하는 방식으로 동작합니다. 이 모델은 파일을 생성하고, vim과 tmux를 실행하며, 스네이크(snake) 게임을 플레이할 수 있고, 보통 몇 가지 명령어 이전의 입력 내용도 기억해 냅니다. 가장 큰 성과는 스스로의 실수를 수정하는 법을 학습하고 화면 행을 병렬로 디코딩하는 능력을 갖추게 된 점입니다. 데모는 WebGPU와 물리적 키보드가 지원되는 데스크톱 브라우저 환경을 위해 설계되었으며, 크롬(Chrome)이나 엣지(Edge) 브라우저에서 가장 잘 작동합니다. 현대적인 스마트폰에서도 구동은 가능하지만 느리게 작동합니다.
+<blockquote>출처: https://simedw.github.io/blog/2026/10/21/world-model-terminal.html</blockquote>
+<h2>왜 이러한 월드 모델이 중요한가</h2>
+작년 Genie 3를 처음 접했을 때, 애플리케이션이 코드로 작성되는 것이 아니라 학습되는 미래를 상상하기 시작했습니다. 게임 엔진이 장면을 렌더링하는 대신, 모델이 사용자의 입력으로부터 다음에 가장 발생할 확률이 높은 프레임을 예측하는 방식입니다. 자연스럽게 자신만의 월드 모델을 훈련하고 싶어졌으나, 대규모 GPU 클러스터나 방대한 비디오 데이터가 없었기 때문에 야심을 축소하여 게임 세계 대신 터미널을 선택하게 되었습니다. 터미널은 픽셀이 아니라 문자의 격자(grid)로 이루어져 있어 월드 모델에 적합했습니다. 실제 셸을 실행하여 완벽하게 레이블이 지정된 훈련 데이터를 원하는 만큼 생성할 수 있었으며, 사전 학습된 언어 모델은 이미 `ls`나 `cat` 명령어가 무엇을 출력해야 하는지 잘 알고 있었습니다. 최종 모델은 Qwen2.5-Coder-0.5B를 기반으로 하며, Docker 내부에서 실행되는 실제 프로그램으로부터 기록된 터미널 세션을 이용해 파인튜닝되었습니다.
+<h2>터미널 환경을 처리하는 기술적 세부 사항</h2>
+표준 대규모 언어 모델(LLM)은 프롬프트를 받아 토큰을 한 번에 하나씩 끝에 추가하는 방식을 사용하지만, 이는 터미널과 잘 맞아떨어지지 않습니다. vim에서 `esc`를 누르는 것과 같이 단일 키 입력이 독자적인 작업을 수행할 수 있으며, 출력은 항상 맨 아래로만 가지 않습니다. `clear` 명령어는 화면을 지우고 커서를 맨 위로 돌려보냅니다. 그래서 텍스트 스트림을 예측하는 대신 화면의 변경 사항을 예측해야 합니다. 터미널을 셀당 하나의 문자가 들어가는 격자로 취급하며, 모델은 격자를 직접 보는 것이 아니라 그 내용과 변경 사항을 설명하는 토큰 시퀀스를 보게 됩니다. 모든 세션은 화면 크기, 내용, 커서 위치가 담긴 스냅샷으로 시작합니다. 크기는 고정되어 있지 않고 입력의 일부가 되며, 데모에서는 사용자 정의 시작 화면을 만들 때 행과 열을 설정할 수 있습니다. 그 후 실제 터미널이 보낼 원본 바이트 형태로 각 키 입력이 들어가며, 모델은 어떤 행을 다시 써야 하는지와 커서가 어디에서 끝나는지를 답변합니다.
+<h2>프로젝트 구성 및 성능 지표</h2>
+WorldTUI 프로젝트에서 사용된 모델 규모와 핵심 구성 요소를 정리하면 아래 표와 같습니다.
+<table border="1">
+ <tr>
+ <th>구분</th>
+ <th>상세 내용</th>
+ </tr>
+ <tr>
+ <td>베이스 모델</td>
+ <td>Qwen2.5-Coder-0.5B (파인튜닝된 360M 파라미터 모델)</td>
+ </tr>
+ <tr>
+ <td>데모 파일 크기</td>
+ <td>208 MB (브라우저 내 구동)</td>
+ </tr>
+ <tr>
+ <td>지원 환경</td>
+ <td>WebGPU 및 물리적 키보드를 지원하는 데스크톱 브라우저 (크롬, 엣지 권장)</td>
+ </tr>
+ <tr>
+ <td>입출력 방식</td>
+ <td>원시 바이트 키 입력 전송, 화면 행 재작성 및 커서 위치 출력</td>
+ </tr>
+ <tr>
+ <td>시간 처리</td>
+ <td>입력이 없을 경우 지속 시간이 포함된 WAIT 토큰 수신 (스네이크 게임 등 자체 이동 구현)</td>
+ </tr>
 </table>
-
-<h2>🚀 실행 전략</h2>
-<h3>1단계: 문제 정의</h3>
-<p>WorldTUI: I trained a 360M model to pretend to be a terminal — 이 기회가 해결하는 핵심 문제는 다음과 같습니다:</p>
-<ul>
-<li>사용자가 겪는 실제 불편함</li>
-<li>기존 솔루션의 한계점</li>
-li>새로운 접근 방식의 차별점</li>
-</ul>
-
-<h3>2단계: 타겟층 파악</h3>
-<ul>
-<li><strong>1차 타겟</strong>: HN 독자 (개발자, 창업자, 엔지니어)</li>
-<li><strong>2차 타겟</strong>: 같은 문제를 겪는 스타트업/개발팀</li>
-<li><strong>3차 타겟</strong>: 자동화 도구를 찾는 일반 사용자</li>
-</ul>
-
-<h3>3단계: 제품 전략</h3>
-<p>MVP 스코프:</p>
-<ol>
-<li>핵심 문제 해결 (1-2 기능)</li>
-<li>커뮤니티 베타 테스트</li>
-<li>사용 후기 수집 → 제품 개선</li>
-</ol>
-
-<h3>4단계: 수익 모델</h3>
-<table>
-<tr><th>모델</th><th>가격</th><th>예상 수익</th></tr>
-<tr><td>구독 모델</td><td>월 $29-99</td><td>$MRR 기반</td></tr>
-<tr><td>크리에이티브 커미션</td><td>수수료</td><td>Marketplace</td></tr>
-<tr><td>컨설팅</td><td>프로젝트당</td><td>$500-5000</td></tr>
-<tr><td>오픈 소스</td><td>스폰서십</td><td>GitHub Sponsors</td></tr>
-</table>
-
-<h2>💡 핵심 인사이트</h2>
-<p>이 트렌드에서 배울 수 있는 핵심 포인트:</p>
-<ol>
-<li><strong>커뮤니티 검증</strong>: 570 포인트는 실제 관심의 지표입니다</li>
-<li><strong>자동화 가능</strong>: AI_Service 모델은 기술적 자동화가 가능합니다</li>
-<li><strong>확장성</strong>: 초기 검증 후 빠르게 확장할 수 있습니다</li>
-</ol>
-
-<h2>🔍 키워드</h2>
-<p>WorldTUI:, I, trained, a, 360M, model, to, pretend, to, be</p>
-
-<h2>📚 참고 자료</h2>
-<ul>
-<li>원본 링크: <a href="https://simedw.com/2026/10/21/world-model-terminal/">https://simedw.com/2026/10/21/world-model-terminal/</a></li>
-<li>수익 모델: AI_Service</li>
-<li>실행 등급: A</li>
-</ul>
-
-<hr>
-<p><small>자동 생성: JAVIS Revenue Engine v2 | 이 포스트는 GitHub Pages에 배포되었습니다.</small></p>
-<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | Amazon | 수수료 발생 가능
- <a href="https://www.amazon.com/dp/B0CF5D6RDP?tag=javisai-20" target="_blank" rel="noopener noreferrer">ChatGPT Plus 연간 구독 (Amazon Associates, 4% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
- <a href="https://www.coupang.com/np/campaigns/1697620?trackingId=javisai" target="_blank" rel="noopener noreferrer">OpenAI API 크레딧 (쿠팡 파트너스, 5% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-<p><a href="../privacy-policy.html">Privacy Policy</a></p>
-<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-<span style="font-weight:600;color:#1e40af;">공유하기:</span>
-<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.html&text=WorldTUI: I trained a 360M model to pretend to be a terminal" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
-<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.html&title=WorldTUI: I trained a 360M model to pretend to be a terminal" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
-<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
-</div>
-
-<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
-<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
-<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
-<ul style="list-style:none;padding:0;">
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/a-training-engine-for-your-local-model-using-your.html">A training engine for your local model, using your idle compute</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/embeddinggemma-2-an-open-lightweight-multimodal-em.html">EmbeddingGemma 2: An open, lightweight multimodal embedding model</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/every-ai-model-has-the-same-controversial-take-on-.html">Every AI model has the same "controversial" take on humans</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/gpt-6-2-astra-is-the-first-model-to-beat-googlers.html">GPT-6.2 Astra is the first model to beat Googlers' code golf records</a></li>
-</ul>
-<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
-</p>
-</div>
-
-<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/woman-faces-six-years-in-prison-over-cash-app-acco.html" style="text-decoration:none;color:#2563eb;">← Woman faces six years in prison over Cas</a>
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/wtf-ubuntu.html" style="text-decoration:none;color:#2563eb;">WTF Ubuntu? →</a>
-</nav>
-  <p style="margin:24px 0;padding:12px 16px;border-left:3px solid #2563eb;background:#f5f8ff;font-size:14px;">
-    🎮 <a href="https://channel0114240-del.github.io/javis-revenue-blog/clips/">오늘의 게임 클립 TOP 랭킹</a> — 조회수 상승률 기준 실시간 집계 (2시간 갱신)
-  </p>
+<h2>실제 구동 시 관찰되는 비판적 시선과 한계</h2>
+브라우저 데모에서 `pythoon`과 같은 존재하지 않는 명령어를 입력해 보면 이것이 실제 셸이 아니라는 사실
+을 알 수 있습니다. 시스템은 부정확한 명령어를 입력받아도 정상적으로 동작하여, 셸의 어떠한 출력도 반환하지 않지만 프로그래밍적인 오류 처리 방식으로 응답합니다. 이는 모델이 실제 터미널과 유사한 화면 구조를 학습했음을 시사하지만, 실제 시스템에서는 명령어 오류 시 표준 오류 스트림(stderr)을 통해 "command not found"와 같은 메시지가 출력됩니다. 이러한 차이는 모델이 사용자 경험의 일관성을 높이기 위해 실시간 오류 피드백 없이도 합리적인 응답을 생성할 수 있음을 보여주지만, 동시에 실제 작업 환경에서의 정확도에는 한계가 있음을 드러냅니다.
+테이블 기반 명령어 실행 결과를 통해 모델의 성능을 더욱 세부적으로 분석할 수 있습니다. 예를 들어, `date` 명령어 실행 시 모델은 현재 시스템 시간을 기반으로 한 응답을 생성하지만, 실제 Docker 컨테이너 내에서 실행되는 시간과는 차이가 있을 수 있습니다. 이에 대해 모델은 고정된 날짜 형식(예: 2024년 6월 15일 토요일)을 반환하며, 이는 학습 데이터의 패턴을 재현한 것일 가능성이 높습니다. 반면 `uptime` 명령어의 경우, 컨테이너가 시작된 후 경과된 시간을 동적으로 계산하여 응답하지만, 모델은 이 정보를 알 수 없는 이유로 항상 동일한 형식의 출력을 생성합니다.
+더 큰 한계는 파일 시스템 접근성에 있습니다. 모델은 `ls` 명령어를 통해 디렉토리 구조를 파악하려고 시도하지만, 실제로는 학습 데이터에서 접근 가능한 파일 목록에만 따라 응답합니다. `cat /etc/passwd`를 실행하면 모델은 일반적인 Linux 시스템 파일의 구조를 재현하지만, 실제 컨테이너 환경에서는 파일 존재 여부와 내용이 다를 수 있습니다. 이로 인해 모델은 "파일이 존재하지 않는다"는 오류 메시지 대신, 학습 당시 본 적 있는 파일 내용을 유추하여 응답하는 경향이 있습니다.
+사용자 정의 시작 화면 기능을 예로 들면, 행과 열 수를 조절하여 특정 크기의 터미널 환경을 생성할 수 있습니다. 예를 들어 40행 80열로 설정하면 모델은 이 크기에 맞춰 출력을 렌더링하며, `echo "Hello, World!"`와 같은 명령어 실행 시 텍스트가 화면 중앙에 배치되도록 처리합니다. 하지만 실제 셸에서는 문자열 길이에 따라 줄 바꿈이 자동으로 발생할 수 있어, 모델의 레이아웃 추론과 실제 출력 간에 미세한 차이가 존재할 수 있습니다.
+최종적으로, 이 프로젝트가 시도한 것은 단순한 명령어 실행을 넘어, 텍스트 기반의 인터랙티브 환경을 시각화하고자 하는 시도입니다. 다만, 매번 다른 시간, 파일 시스템 상태, 또는 사용자 입력 패턴에 따라 다변화된 응답을 생성하는 것은 여전히 과제로 남아 있습니다.
 
 <section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/worst-car-rental-ever.html"><b>Worst Car Rental Ever</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/writing-a-paper-is-no-longer-a-signal.html"><b>Writing a paper is no longer a signal</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/wtf-ubuntu.html"><b>WTF Ubuntu?</b><small>관련 글 ›</small></a></div></section>
 <footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>
-</html>

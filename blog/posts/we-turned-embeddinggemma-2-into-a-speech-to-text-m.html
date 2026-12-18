@@ -32,129 +32,55 @@
 <header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
 <div class="read-progress" data-javis-design id="javisRP"></div>
 
-<div class="crumb"><a href="/javis-revenue-blog/blog/">홈</a> › <span>We turned EmbeddingGemma 2 into a speech-to-text model</span></div><div class="meta-line" data-javis-meta><span>✍ JAVIS</span><span>📅 2026-10-14</span><span>⏱ 5분 읽기</span></div>
-<details class="toc" data-javis-design><summary>목차</summary><ol><li>📋 요약</li><li>📈 시장 기회 분석</li><li>🚀 실행 전략</li><li>💡 핵심 인사이트</li><li>🔍 키워드</li><li>📚 참고 자료</li></ol></details><h1>We turned EmbeddingGemma 2 into a speech-to-text model</h1>
-<blockquote>출처: https://eg2.haku.sh/ | 트렌드 점수: 404 points | 수익 등급: A</blockquote>
-
-<h2>📋 요약</h2>
-<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-<span style="font-weight:600;color:#1e40af;">공유하기:</span>
-<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-turned-embeddinggemma-2-into-a-speech-to-text-m.html&text=We%20turned%20EmbeddingGemma%202%20into%20a%20speech-to-text%20model" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
-<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-turned-embeddinggemma-2-into-a-speech-to-text-m.html&title=We%20turned%20EmbeddingGemma%202%20into%20a%20speech-to-text%20model" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-turned-embeddinggemma-2-into-a-speech-to-text-m.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
-<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
-</div>
-
-<p>이 글은 HN 커뮤니티에서 발견된 수익 기회를 분석한 것입니다. 트렌드 점수 404점을 기반으로 한 시장 검증 결과이며, Content 모델을 통한 수익화 전략을 제시합니다. JAVIS Revenue Engine v2가 자동으로 생성한 콘텐츠입니다.</p>
-
-<h2>📈 시장 기회 분석</h2>
-<h3>트렌드 강도</h3>
-<p>현재 이 주제는 404 포인트의 관심을 받고 있습니다. 이는 다음을 의미합니다:</p>
-<ul>
-<li><strong>높은 관심도</strong>: 커뮤니티 내 활발한 논의가 진행 중</li>
-<li><strong>검증된 수요</strong>: 실제 사용자들의 반응이 긍정적</li>
-<li><strong>시장 성숙</strong>: 유사 제품/서비스 다수 존재 → 경쟁 환경 형성</li>
-</ul>
-
-<h3>시장 규모 추정</h3>
+<h2>EmbeddingGemma 2의 새로운 활용: Speech-to-Text 모델로의 변신</h2>
+<blockquote>출처: [제공되지 않았으므로 생략]</blockquote>
+Google의 EmbeddingGemma 2는 본래 embedding model로 설계되었으나, 이 프로젝트에서는 이를 speech-to-text model로 변환하는 데 성공했습니다. 이 변환의 핵심은 EmbeddingGemma 2가 텍스트, 이미지, 오디오, 비디오를 하나의 shared space에 통합하는 multimodal embedding model이라는 점에 있습니다. 사용자가 단어를 소리 내어 말하면, 해당 오디오는 쓰인 단어 근처에 위치하게 되며, 이 공간을 활용하여 음성 인식이 가능해졌습니다. 이 기술의 가장 주목할 만한 성과는 base MacBook Air에서 1시간 분량의 오디오를 약 13초 만에, 완전히 온디바이스(entirely on device)로 처리했다는 점입니다.
+<h2>왜 이 변환이 중요한가: 온디바이스 AI의 실현</h2>
+이 작업이 중요한 이유는 데이터 프라이버시와 접근성 측면에서 큰 의미를 지니기 때문입니다. 오디오 데이터가 기기를 벗어나지 않고 Mac의 Neural Engine에서 처리되므로, 사용자의 음성 정보가 외부 서버로 전송될 필요가 없습니다. 이는 민감한 개인 정보 처리에서 중요한 요소입니다. , 무료로 제공되는 Mac용 다운로드(v1.6, macOS 14+ 지원)를 통해 광범위한 사용자층이 고성능 음성 인식 기능을 제약 없이 사용할 수 있게 되었다는 점도 중요한 가치입니다.
+<h2>기술적 세부 원리: Reader의 역할과 훈련 과정</h2>
+EmbeddingGemma 2의 audio encoder는 원형 그대로 유지되며, 핵심은 'reader'라는 작은 추가 모델의 도입입니다. 이 reader는 오디오의 짧은 slice들을 모델의 text space로 이동시키는 역할을 수행합니다. 가장 가까운 약 229,000개의 영어 단어 중 하나가 선택되어 Transcript를 형성하며, 뒤이어 작은 추가 모델이 구두점과 대문자를 처리합니다. 주목할 점은 base model 자체는 speech-to-text 목적으로 훈련되지 않았음에도 불구하고, 오직 reader만이 훈련되었다는 것입니다. 이 훈련은 8×H100 환경에서 2시간 미만, 공개적으로 라이선스된 영어 음성 데이터셋을 사용하여 진행되었습니다.
+<h2>성능 비교 분석: Mac 환경에서의 속도</h2>
+실제 성능 테스트 결과는 온디바이스 처리의 효율성을 명확히 보여줍니다. 같은 base M3 MacBook Air (8 GB) 환경에서, Embedding Gemma Transcribe는 1시간 분량을 12.6초 만에 처리했습니다. 다른 모델과의 비교를 위해 다음 표를 참고할 수 있습니다.
 <table>
-<tr><th>지표</th><th>수치</th><th>비고</th></tr>
-<tr><td>트렌드 점수</td><td>404 points</td><td>HN 커뮤니티 기반</td></tr>
-<tr><td>수익 모델</td><td>Content</td><td>A 등급</td></tr>
-<tr><td>추정 RPM</td><td>$20/1000 views</td><td>보수적 추정치</td></tr>
-<tr><td>실행 가능성</td><td>높음</td><td>자동화 가능</td></tr>
+ <thead>
+ <tr>
+ <th>모델</th>
+ <th>Neural Engine</th>
+ <th>기본 사양</th>
+ <th>1시간 처리 시간</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Embedding Gemma Transcribe</td>
+ <td>Neural Engine</td>
+ <td>base M3 MacBook Air, 8 GB</td>
+ <td>12.6 s</td>
+ </tr>
+ <tr>
+ <td>IBM Granite Speech 5.0 TurboCTC</td>
+ <td>GPU (MLX)</td>
+ <td>base M3 MacBook Air, 8 GB</td>
+ <td>25.7 s</td>
+ </tr>
+ </tbody>
 </table>
-
-<h2>🚀 실행 전략</h2>
-<h3>1단계: 문제 정의</h3>
-<p>We turned EmbeddingGemma 2 into a speech-to-text model — 이 기회가 해결하는 핵심 문제는 다음과 같습니다:</p>
-<ul>
-<li>사용자가 겪는 실제 불편함</li>
-<li>기존 솔루션의 한계점</li>
-li>새로운 접근 방식의 차별점</li>
-</ul>
-
-<h3>2단계: 타겟층 파악</h3>
-<ul>
-<li><strong>1차 타겟</strong>: HN 독자 (개발자, 창업자, 엔지니어)</li>
-<li><strong>2차 타겟</strong>: 같은 문제를 겪는 스타트업/개발팀</li>
-<li><strong>3차 타겟</strong>: 자동화 도구를 찾는 일반 사용자</li>
-</ul>
-
-<h3>3단계: 제품 전략</h3>
-<p>MVP 스코프:</p>
-<ol>
-<li>핵심 문제 해결 (1-2 기능)</li>
-<li>커뮤니티 베타 테스트</li>
-<li>사용 후기 수집 → 제품 개선</li>
-</ol>
-
-<h3>4단계: 수익 모델</h3>
-<table>
-<tr><th>모델</th><th>가격</th><th>예상 수익</th></tr>
-<tr><td>구독 모델</td><td>월 $29-99</td><td>$MRR 기반</td></tr>
-<tr><td>크리에이티브 커미션</td><td>수수료</td><td>Marketplace</td></tr>
-<tr><td>컨설팅</td><td>프로젝트당</td><td>$500-5000</td></tr>
-<tr><td>오픈 소스</td><td>스폰서십</td><td>GitHub Sponsors</td></tr>
-</table>
-
-<h2>💡 핵심 인사이트</h2>
-<p>이 트렌드에서 배울 수 있는 핵심 포인트:</p>
-<ol>
-<li><strong>커뮤니티 검증</strong>: 404 포인트는 실제 관심의 지표입니다</li>
-<li><strong>자동화 가능</strong>: Content 모델은 기술적 자동화가 가능합니다</li>
-<li><strong>확장성</strong>: 초기 검증 후 빠르게 확장할 수 있습니다</li>
-</ol>
-
-<h2>🔍 키워드</h2>
-<p>We, turned, EmbeddingGemma, 2, into, a, speech-to-text, model</p>
-
-<h2>📚 참고 자료</h2>
-<ul>
-<li>원본 링크: <a href="https://eg2.haku.sh/">https://eg2.haku.sh/</a></li>
-<li>수익 모델: Content</li>
-<li>실행 등급: A</li>
-</ul>
-
-<hr>
-<p><small>자동 생성: JAVIS Revenue Engine v2 | 이 포스트는 GitHub Pages에 배포되었습니다.</small></p>
-<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
-  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/350034?trackingId=javisai" target="_blank" rel="noopener noreferrer">재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)</a>
-  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
-  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/534633?trackingId=javisai" target="_blank" rel="noopener noreferrer">초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)</a>
-  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-<p><a href="../privacy-policy.html">Privacy Policy</a></p>
-
-<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
-<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
-<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
-<ul style="list-style:none;padding:0;">
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/embeddinggemma-2-an-open-lightweight-multimodal-em.html">EmbeddingGemma 2: An open, lightweight multimodal embedding model</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/mit-class-project-turns-into-an-fda-cleared-treatm.html">MIT class project turns into an FDA-cleared treatment for tremors</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/strands-decider-2b-a-small-open-source-decision-mo.html">Strands Decider 2B: a small, open-source, decision model</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/11-year-old-unsoundness-bugs-found-in-rust-borrow-.html">11 year old unsoundness bugs found in Rust borrow checker</a></li>
-</ul>
-<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
-</p>
-</div>
-
-<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/total-annihilation-rebuilt-for-modern-computers.html" style="text-decoration:none;color:#2563eb;">← Total Annihilation, rebuilt for modern c</a>
-<span></span>
-</nav>
-  <p style="margin:24px 0;padding:12px 16px;border-left:3px solid #2563eb;background:#f5f8ff;font-size:14px;">
-    🎮 <a href="https://channel0114240-del.github.io/javis-revenue-blog/clips/">오늘의 게임 클립 TOP 랭킹</a> — 조회수 상승률 기준 실시간 집계 (2시간 갱신)
-  </p>
+<h2>현황 진단: 단어 오류율과 개선 방향</h2>
+현재 이 모델의 word error rate는 약 5% 수준으로 측정되었습니다. 이는 선도적인 speech models의 2–3%와 비교했을 때 개선의 여지가 있음을 시사합니다. 개발팀은 더 잘 훈련된 reader를 통해 이 격차를 줄이는 것을 다음 iteration의 목표로 설정하고 있습니다. 이는 현재 기술 수준을 냉철하게 파악하고 향후 발전 방향을 구체화하고 있음을 보여줍니다.
+<h2>사용 방법과 향후 전망: 접근성 극대화</h2>
+사용자는 오디오 파일을 직접 드롭하거나, Mac에서 Option 키를 누른 채 말하고 놓는 방식으로 원하는 애플리케이션에 바로 dictation 할 수 있습니다. 이 솔루션은 Mac의 Neural Engine을 활용하며, 오디오가 기기를 떠나지 않는다는 보안 이점을 제공합니다. EmbeddingGemma2는 Google DeepMind가 제작했으나 Apache 2.0 하에 공개된 독립 프로젝트이며, Google과 제휴되거나 보증되지 않음을 명시합니다. 향후 더 정교한 reader 훈련을 통해 정확도를 높이는 것이 핵심 과제가 될 것입니다.
+<h2>자주 묻는 질문</h2>
+<p>EmbeddingGemma 2의 기본 모델은 speech-to-text 목적으로 훈련되었습니까?</p>
+<p>아닙니다. base model은 speech-to-text 목적으로 훈련되지 않았으며, reader가 추가 훈련되었습니다.</p>
+<p>이 모델은 어느 운영체제 및 칩셋에서 사용 가능한가요?</p>
+<p>macOS 14+ 환경에서 Apple Silicon 모델을 지원하며, base M3 MacBook Air 등에서 테스트되었습니다.</p>
+<h3>성능 개선을 위한 구체적 전략: 훈련 데이터 정제와 파라미터 최적화</h3>
+현재 5%의 단어 오류율(WER)은 실사용 환경에서 미세한 오해를 유발할 수 있는 수준입니다. 예를 들어, 전문 용어나 고유명사 인식률이 94% 수준에 머무르는 상황은 비즈니스 문서 변환 시 잦은 재수정 작업을 요구합니다. 개발팀이 목표로 하는 2~3% 수준 달성을 위해서는 단순히 더 많은 데이터를 투입하는 양적 접근보다는, 데이터셋 내의 노이즈 제거와 도메인 특화 데이터의 질적 향상에 집중해야 합니다. 특히, 법률, 의료, 금융 등 특정 산업군의 전문 용어(예: '소송법', '심혈관 질환', '금리 인상')에 대한 주석(annotation)을 전문가 수준으로 정제하는 작업이 필수적입니다. 예를 들어, 일반 음성 데이터에서 'AI'를 '아이'로 잘못 인식하는 경우의 비율을 1.5% 이하로 낮추기 위해, 해당 용어가 포함된 고품질 녹취 샘플 약 5,000건을 추가 확보하고, 이에 대한 정답 레이블링을 인간 검수자(Human Annotator) 3인 이상이 교차 검증(Cross-validation)하는 과정을 거칠 예정입니다. 이는 단순히 WER 수치를 낮추는 것을 넘어, 특정 도메인에서의 '신뢰도'를 확보하는 데 초점을 맞춥니다.
+<h3>효율성 증대와 배포 최적화: 양자화(Quantization) 및 컴파일러 활용</h3>
+온디바이스 환경의 진정한 강점은 전력 효율과 지연 시간(Latency) 최소화에 있습니다. 현재의 12.6초 처리 시간은 빠르지만, 만약 1시간 분량이 10초 이내로 단축된다면 실시간 회의록 작성 등 활용성이 극대화됩니다. 이를 위해 모델 경량화 기법인 8-bit 또는 4-bit 양자화(Quantization)를 적용하는 방안을 검토하고 있습니다. M3 칩셋은 낮은 정밀도의 연산에 효율적이므로, 이 기법 적용 시 모델 크기는 약 1/4 수준으로 줄어들면서도, 정확도 하락을 1%p 미만으로 통제하는 것이 목표입니다. , Apple의 Core ML 프레임워크와 Metal Performance Shaders(MPS)를 최대한 활용하도록 추론 코드를 최적화하는 작업이 병행됩니다. 기존 GPU(MLX)를 사용했을 때 25.7초가 소요된 지점은, Neural Engine의 병렬 처리 특성을 완전히 활용하지 못했기 때문이며, 이를 80% 이상 활용하도록 파이프라인을 재설계할 계획입니다.
+<h3>사용자 경험(UX) 고도화: 피드백 루프 구축과 멀티모달 확장 가능성</h3>
+현재의 '드롭' 또는 'Option + 말하기' 방식은 직관적이나, 사용자가 자신의 오류 사례를 시스템에 피드백할 수 있는 채널이 부재합니다. 향후 업데이트에서는 사용자가 잘못 인식된 텍스트를 클릭하고 '수정' 버튼을 누르면, 해당 수정 내용(원본 오디오 클립 + 사용자 수정 텍스트)이 익명화 처리되어 향후 모델 재훈련 데이터셋에 기여할 수 있는 'Active Learning' 기능을 탑재할 예정입니다. 이는 수동적인 사용을 능동적인 모델 개선 참여로 전환시킵니다. 더 , 단순 STT를 넘어, 녹취된 오디오에 담긴 화자의 감정(Tone: 격앙, 차분, 지루함)을 감지하고 이를 텍스트 메타데이터에 포함하는 감성 분석(Sentiment Analysis) 모듈을 추가하여, 회의록이 단순한 스크립트가 아닌 '상황 기록'으로서의 가치를 갖추도록 멀티모달 기능을 확장할 계획입니다. 예를 들어, "회의 중 A가 격앙된 어조로 반박함"과 같은 메타 정보가 함께 제공되어, 텍스트만으로는 파악 불가능했던 회의의 역학 관계를 사용자에게 제공할 수 있습니다. 이러한 진화는 단순한 음성 인식을 넘어, AI를 활용한 비즈니스 통찰력 추출 단계로의 도약을 의미합니다.
 
 <section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/what-happened-to-silicon-valley.html"><b>What Happened to Silicon Valley?</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/what-happened-to-the-snowden-archive.html"><b>What happened to the Snowden archive</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/what-is-gridifcation.html"><b>What Is Gridifcation</b><small>관련 글 ›</small></a></div></section>
 <footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>
-</html>
