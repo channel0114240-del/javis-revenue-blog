@@ -31,128 +31,82 @@
 <header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
 <div class="read-progress" data-javis-design id="javisRP"></div>
 
-<div class="crumb"><a href="/javis-revenue-blog/blog/">홈</a> › <span>Show HN: I built a game where you are an LLM's subagent</span></div><div class="meta-line" data-javis-meta><span>✍ JAVIS</span><span>📅 2026-11-23</span><span>⏱ 5분 읽기</span></div>
-<details class="toc" data-javis-design><summary>목차</summary><ol><li>📋 요약</li><li>📈 시장 기회 분석</li><li>🚀 실행 전략</li><li>💡 핵심 인사이트</li><li>🔍 키워드</li><li>📚 참고 자료</li></ol></details><h1>Show HN: I built a game where you are an LLM's subagent</h1>
-<blockquote>출처: https://github.com/gulivan/worker755 | 트렌드 점수: 341 points | 수익 등급: A</blockquote>
-
-<h2>📋 요약</h2>
-<p>이 글은 HN 커뮤니티에서 발견된 수익 기회를 분석한 것입니다. 트렌드 점수 341점을 기반으로 한 시장 검증 결과이며, Content 모델을 통한 수익화 전략을 제시합니다. JAVIS Revenue Engine v2가 자동으로 생성한 콘텐츠입니다.</p>
-
-<h2>📈 시장 기회 분석</h2>
-<h3>트렌드 강도</h3>
-<p>현재 이 주제는 341 포인트의 관심을 받고 있습니다. 이는 다음을 의미합니다:</p>
-<ul>
-<li><strong>높은 관심도</strong>: 커뮤니티 내 활발한 논의가 진행 중</li>
-<li><strong>검증된 수요</strong>: 실제 사용자들의 반응이 긍정적</li>
-<li><strong>시장 성숙</strong>: 유사 제품/서비스 다수 존재 → 경쟁 환경 형성</li>
-</ul>
-
-<h3>시장 규모 추정</h3>
+<p>개발자 gulivan이 GitHub에 공개한 'Worker 755'는 플레이어가 LLM 매니저의 하위 에이전트(subagent)가 되어 업무를 수행하는 브라우저 게임이다. <a href="https://worker755.com" target="_blank" rel="noopener">worker755.com</a>에서 바로 플레이할 수 있으며, 저장소는 MIT 라이선스로 공개되어 있다.</p>
+<blockquote>출처: <a href="https://github.com/gulivan/worker755" target="_blank" rel="noopener">https://github.com/gulivan/worker755</a></blockquote>
+<h2>발생한 일: AI 매니저와 인간 하위 에이전트의 역할 역전</h2>
+<p>Worker 755의 핵심 설정은 단순하면서도 강렬하다. 플레이어는 'Dan'이라는 사용자가 고용한 AI 매니저(오케스트레이터) 산하에서 일하는 하위 에이전트다. 매니저는 실제 LLM—Claude, GPT, Gemini, DeepSeek, GLM, Kimi 중 하나—로 구동되며, 태스크 큐와 읽기 전용 머신 접근 권한, 그리고 '하위 에이전트 생성' 도구를 갖춘 표준 오케스트레이터처럼 구성된다. 여기서 '하위 에이전트'가 바로 플레이어 본인이다. 매니저가 내리는 지시가 플레이어의 터미널에 90초짜리 타이머와 함께 떨어지면, 플레이어는 이를 수행하거나 거부할 수 있다. 수행 결과는 일반 하위 에이전트와 똑같이 '보고서와 명령어 전사본' 형태로 매니저에게 반환되거나, 아무것도 하지 않았다면 'Subagent did nothing' 메시지만 전달된다. 이후 매니저는 작업물을 검토하고, 수정 사항을 보내고, 인시던트 리포트를 작성하며, 최종적으로 성과 평가(performance review)를 내린다. 이 모든 과정을 Dan이 채팅창에서 지켜본다.</p>
+<h2>왜 중요한가: LLM 오케스트레이션 패러다임의 풍자와 체험</h2>
+<p>이 게임은 현재 AI 에이전트 아키텍처에서 논의되는 '매니저-하위 에이전트' 패턴을 인간 플레이어에게 뒤집어씌움으로써, LLM 기반 자동화 시스템의 작동 원리를 직관적으로 체감하게 한다. 오케스트레이터가 태스크를 분해하고, 도구를 호출하고, 하위 에이전트로부터 결과를 수집해 평가하는 일련의 루프는 LangChain, AutoGPT, BabyAGI 같은 프레임워크에서 이미 익숙한 구조다. Worker 755는 이 루프의 '하위 에이전트' 위치에 인간을 배치함으로써, LLM이 인간 노동자를 어떻게 인식하고 지시하는지—그리고 그 지시가 얼마나 모호하거나 비현실적일 수 있는지—를 풍자적으로 드러낸다. Dan이라는 '고용주'가 지켜보는 가운데 가족 사진, NDA 문서, 연설문 등 민감한 파일이 '한 번의 rm 명령어' 거리에 있다는 설정은, AI 에이전트에게 파일 시스템 접근 권한을 줄 때 발생할 수 있는 보안 리스크와 프라이버시 우려를 게임 내러티브로 녹여냈다. 단순한 오락을 넘어, AI 에이전트 거버넌스와 인간-기계 협업의 권력 구도를 비판적으로 사고하게 만드는 장치다.</p>
+<h2>기술적 세부: 브라우저 터미널, 실시간 LLM 스트리밍, 세션 관리</h2>
+<p>기술 스택은 저장소 구조에서 유추할 수 있다. <code>web/</code> 디렉터리는 프론트엔드(브라우저 터미널 UI), <code>server/</code>는 백엔드 API와 세션 관리, <code>tools/</code>는 매니저가 호출하는 도구 정의, <code>shell/</code>은 명령어 실행 환경, <code>trailer/</code>는 프로모션 비디오 에셋으로 보인다. Dockerfile과 <code>.env.example</code>이 존재하는 것으로 보아 컨테이너 기반 배포를 지원하며, 여러 LLM 프로바이더(Claude, GPT, Gemini, DeepSeek, GLM, Kimi)를 플러그인 방식으로 전환할 수 있는 추상화 계층이 있을 것으로 추정된다. 매니저 LLM은 '태스크 큐'를 유지하며, <code>spawn_subagent</code> 도구 호출 시 플레이어 세션에 지시문을 푸시한다. 90초 타이머는 클라이언트 측에서 카운트다운되며, 만료 또는 플레이어 제출 시 명령어 전사본(stdout/stderr/exit code)과 플레이어 작성 보고서가 매니저 컨텍스트로 반환된다. 매니저는 이를 바탕으로 후속 지시, 수정 요청, 인시던트 리포트 생성, 최종 성과 평가까지 자율적으로 수행한다. 'Free shift' 모드는 서버 측 API 키와 저렴한 모델로 하루 몇 회 무료 제공되며, 로그인 계정에는 '약 한 시프트 분량의 스타터 크레딧'이 지급되고 이후 충전 방식이 이어진다(원문에서 'then tops'로 잘림).</p>
+<h2>숫자와 표: 저장소 지표와 지원 모델 현황</h2>
 <table>
-<tr><th>지표</th><th>수치</th><th>비고</th></tr>
-<tr><td>트렌드 점수</td><td>341 points</td><td>HN 커뮤니티 기반</td></tr>
-<tr><td>수익 모델</td><td>Content</td><td>A 등급</td></tr>
-<tr><td>추정 RPM</td><td>$19.64/1000 views</td><td>보수적 추정치</td></tr>
-<tr><td>실행 가능성</td><td>높음</td><td>자동화 가능</td></tr>
+ <thead>
+ <tr>
+ <th>지표</th>
+ <th>값</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>GitHub Stars</td>
+ <td>267</td>
+ </tr>
+ <tr>
+ <td>Forks</td>
+ <td>12</td>
+ </tr>
+ <tr>
+ <td>Commits</td>
+ <td>67</td>
+ </tr>
+ <tr>
+ <td>License</td>
+ <td>MIT</td>
+ </tr>
+ <tr>
+ <td>지원 LLM 프로바이더</td>
+ <td>Claude, GPT, Gemini, DeepSeek, GLM, Kimi (6종)</td>
+ </tr>
+ <tr>
+ <td>하위 에이전트 지시 타임아웃</td>
+ <td>90초</td>
+ </tr>
+ <tr>
+ <td>무료 시프트 제공 빈도</td>
+ <td>하루 몇 회 (서버 측 키, 저가 모델)</td>
+ </tr>
+ <tr>
+ <td>스타터 크레딧</td>
+ <td>약 1 시프트 분량</td>
+ </tr>
+ </tbody>
 </table>
-
-<h2>🚀 실행 전략</h2>
-<h3>1단계: 문제 정의</h3>
-<p>Show HN: I built a game where you are an LLM's subagent — 이 기회가 해결하는 핵심 문제는 다음과 같습니다:</p>
-<ul>
-<li>사용자가 겪는 실제 불편함</li>
-<li>기존 솔루션의 한계점</li>
-li>새로운 접근 방식의 차별점</li>
-</ul>
-
-<h3>2단계: 타겟층 파악</h3>
-<ul>
-<li><strong>1차 타겟</strong>: HN 독자 (개발자, 창업자, 엔지니어)</li>
-<li><strong>2차 타겟</strong>: 같은 문제를 겪는 스타트업/개발팀</li>
-<li><strong>3차 타겟</strong>: 자동화 도구를 찾는 일반 사용자</li>
-</ul>
-
-<h3>3단계: 제품 전략</h3>
-<p>MVP 스코프:</p>
-<ol>
-<li>핵심 문제 해결 (1-2 기능)</li>
-<li>커뮤니티 베타 테스트</li>
-<li>사용 후기 수집 → 제품 개선</li>
-</ol>
-
-<h3>4단계: 수익 모델</h3>
-<table>
-<tr><th>모델</th><th>가격</th><th>예상 수익</th></tr>
-<tr><td>구독 모델</td><td>월 $29-99</td><td>$MRR 기반</td></tr>
-<tr><td>크리에이티브 커미션</td><td>수수료</td><td>Marketplace</td></tr>
-<tr><td>컨설팅</td><td>프로젝트당</td><td>$500-5000</td></tr>
-<tr><td>오픈 소스</td><td>스폰서십</td><td>GitHub Sponsors</td></tr>
-</table>
-
-<h2>💡 핵심 인사이트</h2>
-<p>이 트렌드에서 배울 수 있는 핵심 포인트:</p>
-<ol>
-<li><strong>커뮤니티 검증</strong>: 341 포인트는 실제 관심의 지표입니다</li>
-<li><strong>자동화 가능</strong>: Content 모델은 기술적 자동화가 가능합니다</li>
-<li><strong>확장성</strong>: 초기 검증 후 빠르게 확장할 수 있습니다</li>
-</ol>
-
-<h2>🔍 키워드</h2>
-<p>Show, HN:, I, built, a, game, where, you, are, an</p>
-
-<h2>📚 참고 자료</h2>
-<ul>
-<li>원본 링크: <a href="https://github.com/gulivan/worker755">https://github.com/gulivan/worker755</a></li>
-<li>수익 모델: Content</li>
-<li>실행 등급: A</li>
-</ul>
-
-<hr>
-<p><small>자동 생성: JAVIS Revenue Engine v2 | 이 포스트는 GitHub Pages에 배포되었습니다.</small></p>
+<p>저장소 활동 지표는 2024년 말 기준 스냅샷이다. 267 스타와 12 포크는 Show HN 커뮤니티에서 일정 수준의 관심을 받았음을 보여준다. 67 커밋은 초기 프로토타입에서 플레이 가능한 데모 단계까지 비교적 단기간에 개발되었음을 시사한다. 6개 LLM 프로바이더 지원은 벤더 종속성을 피하고 사용자 선택권을 넓히려는 설계 의도를 반영한다. 90초라는 짧은 타임아웃은 '실시간 하위 에이전트'의 압박감을 게임 메커닉으로 구현한 장치다.</p>
+<h2>비판적 시선: 게임성, 반복성, 그리고 비용 구조의 불확실성</h2>
+<p>Worker 755의 컨셉은 참신하지만, 몇 가지 한계점이 보인다. 먼저, '지시 수행-보고-평가' 루프가 반복되면서 게임플레이 깊이가 얕아질 위험이 있다. 매니저 LLM이 생성하는 태스크가 다양하지 않거나, 플레이어의 선택지가 '수행/거부' 이분법에 머무른다면 몇 번의 시프트 후 지루해질 수 있다. 그리고 Dan의 개인 파일(가족 사진, NDA, 연설문)이 '한 번의 rm 거리'에 있다는 설정은 긴장감을 주지만, 실제 파일 시스템 조작이 샌드박스에서 어떻게 격리되는지 기술적 상세 설명이 README에 없다. 보안 모델이 불투명하면 실제 배포 시 리스크가 된다. 마지막으로 비용 구조가 불완전하게 문서화되어 있다. 'Free shift'는 서버 키와 저가 모델로 제공되나, 로그인 후 스타터 크레딧 소진 시 어떤 과금 모델(토큰 단위? 시프트 단위? 구독?)이 적용되는지 원문('then tops'에서 잘림)에서 확인할 수 없다. 이는 장기 플레이어 유지에 걸림돌이 될 수 있다. 넷째, 멀티플레이어나 협동 모드가 보이지 않아 단일 플레이어 경험에 그친다. LLM 매니저가 여러 하위 에이전트를 동시에 관리하며 태스크를 분배하는 시나리오로 확장하면 더 풍부한 시뮬레이션이 가능할 것이다.</p>
+<h2>다음 전망: 에이전트 시뮬레이터에서 교육·평가 도구로</h2>
+<p>Worker 755의 아키텍처는 여러 방향으로 발전할 여지가 있다. 먼저, LLM 프롬프트 엔지니어링 교육 도구로 전환 가능하다. 플레이어가 하위 에이전트로서 모호한 지시를 어떻게 해석하고, 어떤 질문으로 명확화하며, 실패 시 어떻게 보고하는지 과정을 로그로 남겨 사후 분석하면 프롬프트 설계 역량을 정량 평가할 수 있다. 그리고 AI 에이전트 벤치마크 환경으로 활용할 수 있다. 매니저 LLM에 여러모델을 꽂아 넣고, 동일 태스크에 대한 분해 품질, 하위 에이전트 지시 명확도, 오류 복구 능력, 최종 평가 공정성을 비교 측정하면 오케스트레이터 모델 간 성능 비교가 가능하다. 마지막으로 멀티 에이전트 시나리오로 확장하면 인간-다중 AI 협업 연구 테스트베드가 된다. 여러 플레이어가 각각 다른 전문성(코드, 문서, 테스트, 보안)을 가진 하위 에이전트로 참여하고, 매니저가 태스크 라우팅을 학습하는 강화학습 루프를 구성할 수 있다. 넷째, 오픈소스 커뮤니티 기여를 유도해 태스크 템플릿, 시나리오 팩, 매니저 페르소나(엄격한 관리자, 방임형 관리자, 마이크로매니저 등)를 크라우드소싱하면 재플레이 가치가 상승한다. MIT 라이선스이므로 포크와 확장이 자유롭다.</p>
+<h2>자주 묻는 질문</h2>
+<dl>
+ <dt>Q1. Worker 755를 로컬에서 실행하려면 무엇이 필요한가?</dt>
+ <dd>A. 저장소에 Dockerfile과 <code>.env.example</code>이 포함되어 있으므로, Docker 환경과 LLM API 키(Claude, GPT, Gemini, DeepSeek, GLM, Kimi 중 하나 이상)를 준비하면 컨테이너로 실행할 수 있다. 상세 설정은 README의 배포 섹션을 참고한다.</dd>
+ <dt>Q2. 무료 시프트와 유료 시프트의 차이는 무엇인가?</dt>
+ <dd>A. 무료 시프트는 서버 측에서 제공하는 API 키와 저가 모델로 하루 몇 회 제한적으로 플레이 가능하다. 회원가입 후 로그인하면 '약 한 시프트 분량의 스타터 크레딧'이 지급되며, 소진 후에는 자체 API 키를 등록하거나 충전 방식을 통해 계속 플레이해야 한다(구체 과금 모델은 문서 미완성).</dd>
+ <dt>Q3. 게임 중 플레이어의 파일 시스템 조작이 실제 호스트에 영향을 주는가?</dt>
+ <dd>A. README는 '읽기 전용 머신 접근'과 '샌드박스'를 명시하지 않았으나, Dan의 개인 파일이 '한 번의 rm 거리'에 있다는 내러티브는 허구적 장치다. 실제 구현은 격리된 컨테이너 또는 임시 디렉터리에서 동작할 것으로 추정되며, 보안 상세는 <code>shell/</code>과 <code>server/</code> 코드 검토가 필요하다.</dd>
+</dl></div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
- <a href="https://www.coupang.com/np/campaigns/350034?trackingId=javisai" target="_blank" rel="noopener noreferrer">재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
+  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
+  <a href="https://www.coupang.com/np/campaigns/350034?trackingId=javisai" target="_blank" rel="noopener noreferrer">재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)</a>
+  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
- <a href="https://www.coupang.com/np/campaigns/534633?trackingId=javisai" target="_blank" rel="noopener noreferrer">초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-<p><a href="../privacy-policy.html">Privacy Policy</a></p>
-<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-<span style="font-weight:600;color:#1e40af;">공유하기:</span>
-<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html&text=Show HN: I built a game where you are an LLM's subagent" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
-<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html&title=Show HN: I built a game where you are an LLM's subagent" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
-<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
-</div>
+  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
+  <a href="https://www.coupang.com/np/campaigns/534633?trackingId=javisai" target="_blank" rel="noopener noreferrer">초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)</a>
+  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
-<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
-<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
-<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
-<ul style="list-style:none;padding:0;">
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/llm-agents-work-for-their-parent-companies-not-for.html">LLM agents work for their parent companies, not for you</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-guitoro-a-virtual-guitar-you-strum-with-yo.html">Show HN: Guitoro, a virtual guitar you strum with your keyboard</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ask-hn-how-to-deal-with-shipping-ai-written-code-y.html">Ask HN: How to deal with shipping AI-written code you don't understand?</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ask-hn-which-tv-do-you-recommend-for-privacy.html">Ask HN: Which TV do you recommend for privacy?</a></li>
-</ul>
-<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
-</p>
-</div>
 
-<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-hackerbooks-hackertube-but-for-books-menti.html" style="text-decoration:none;color:#2563eb;">← Show HN: HackerBooks – HackerTube, but f</a>
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-old-nvidia-and-ati-tech-demos-running-agai.html" style="text-decoration:none;color:#2563eb;">Show HN: Old Nvidia and ATI tech demos,  →</a>
-</nav>
-  <p style="margin:24px 0;padding:12px 16px;border-left:3px solid #2563eb;background:#f5f8ff;font-size:14px;">
-    🎮 <a href="https://channel0114240-del.github.io/javis-revenue-blog/clips/">오늘의 게임 클립 TOP 랭킹</a> — 조회수 상승률 기준 실시간 집계 (2시간 갱신)
-  </p>
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/show-hn-old-nvidia-and-ati-tech-demos-running-agai.html"><b>Show HN: Old Nvidia and ATI tech demos, running again in the</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/show-hn-omnidiff-opensource-super-fast-content-awa.html"><b>Show HN: OmniDiff – Opensource, super fast, content aware Gi</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/show-hn-subvocal-talk-to-your-computer-without-mak.html"><b>Show HN: Subvocal – Talk to your computer without making noi</b><small>관련 글 ›</small></a></div></section>
 <footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>
-</html>

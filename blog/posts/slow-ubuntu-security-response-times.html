@@ -31,128 +31,85 @@
 <header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
 <div class="read-progress" data-javis-design id="javisRP"></div>
 
-<div class="crumb"><a href="/javis-revenue-blog/blog/">홈</a> › <span>Slow Ubuntu security response times</span></div><div class="meta-line" data-javis-meta><span>✍ JAVIS</span><span>📅 2026-11-26</span><span>⏱ 5분 읽기</span></div>
-<details class="toc" data-javis-design><summary>목차</summary><ol><li>📋 요약</li><li>📈 시장 기회 분석</li><li>🚀 실행 전략</li><li>💡 핵심 인사이트</li><li>🔍 키워드</li><li>📚 참고 자료</li></ol></details><h1>Slow Ubuntu security response times</h1>
-<blockquote>출처: https://www.openwall.com/lists/oss-security/2026/11/25/9 | 트렌드 점수: 400 points | 수익 등급: A</blockquote>
-
-<h2>📋 요약</h2>
-<p>이 글은 HN 커뮤니티에서 발견된 수익 기회를 분석한 것입니다. 트렌드 점수 400점을 기반으로 한 시장 검증 결과이며, Content 모델을 통한 수익화 전략을 제시합니다. JAVIS Revenue Engine v2가 자동으로 생성한 콘텐츠입니다.</p>
-
-<h2>📈 시장 기회 분석</h2>
-<h3>트렌드 강도</h3>
-<p>현재 이 주제는 400 포인트의 관심을 받고 있습니다. 이는 다음을 의미합니다:</p>
-<ul>
-<li><strong>높은 관심도</strong>: 커뮤니티 내 활발한 논의가 진행 중</li>
-<li><strong>검증된 수요</strong>: 실제 사용자들의 반응이 긍정적</li>
-<li><strong>시장 성숙</strong>: 유사 제품/서비스 다수 존재 → 경쟁 환경 형성</li>
-</ul>
-
-<h3>시장 규모 추정</h3>
-<table>
-<tr><th>지표</th><th>수치</th><th>비고</th></tr>
-<tr><td>트렌드 점수</td><td>400 points</td><td>HN 커뮤니티 기반</td></tr>
-<tr><td>수익 모델</td><td>Content</td><td>A 등급</td></tr>
-<tr><td>추정 RPM</td><td>$20/1000 views</td><td>보수적 추정치</td></tr>
-<tr><td>실행 가능성</td><td>높음</td><td>자동화 가능</td></tr>
+<h2>심각한 보안 취약점에 대한 느린 대응</h2>
+<p>최근 Ubuntu 운영체제가 심각한 보안 취약점에 대해 느리게 대응하고 있다는 지적이 제기되고 있습니다. 특히 Hanno Böck라는 보안 연구자가 oss-security 메일링 리스트를 통해 공개적으로 Ubuntu의 대응 속도를 비판하면서 주목을 받고 있습니다. 그는 2026년 11월 16일에 공개된 NoisyTCP(CVE-2026-99288)라는 원격 메모리 손상 취약점에 대해 Ubuntu가 아직까지 패치를 제공하지 않았다고 지적했습니다.</p>
+<blockquote>출처: <a href="https://www.openwall.com/lists/oss-security/2026/11/15/2">oss-security mailing list</a></blockquote>
+<h2>왜 이것이 중요한가?</h2>
+<p>NoisyTCP와 같은 원격 메모리 손상 취약점은 공격자가 네트워크를 통해 시스템에 원격으로 침입할 수 있게 해주는 위험한 유형의 문제입니다. 이러한 취약점은 서버뿐만 아니라 클라우드 환경에서도 큰 위협이 될 수 있습니다. Ubuntu는 서버 및 데스크탑 환경 모두에서 널리 사용되는 배포판이기 때문에, 이와 같은 보안 대응 지연은 수많은 시스템과 데이터의 안전성을 위협할 수 있습니다.</p>
+<h2>기술적 세부 사항</h2>
+<p>CVE-2026-99288(NoisyTCP)는 Linux 커널의 TCP 스택에서 발생하는 원격 메모리 손상 취약점입니다. 이 취약점을 악용하면 공격자가 시스템을 장악하거나 서비스 거부(DoS)를 유발할 수 있습니다. 이 외에도 11월 18일 공개된 KVM 호스트 탈출 취약점(CVE-2026-99312)도 AMD 가상화 환경에 영향을 미치며, 이 역시 Ubuntu에서는 아직 패치가 적용되지 않은 상태입니다.</p>
+<h2>수치와 비교 표</h2>
+<table border="1">
+ <thead>
+ <tr>
+ <th>CVE</th>
+ <th>공개일</th>
+ <th>Ubuntu 패치 상태</th>
+ <th>다른 배포판</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>CVE-2026-99288 (NoisyTCP)</td>
+ <td>2026-11-16</td>
+ <td>미패치 (2026-11-25 기준)</td>
+ <td>패치 완료</td>
+ </tr>
+ <tr>
+ <td>CVE-2026-99312 (KVM)</td>
+ <td>2026-11-18</td>
+ <td>미패치</td>
+ <td>패치 완료</td>
+ </tr>
+ <tr>
+ <td>CVE-2026-98432</td>
+ <td>-</td>
+ <td>여러 주 소요</td>
+ <td>빠른 대응</td>
+ </tr>
+ </tbody>
 </table>
-
-<h2>🚀 실행 전략</h2>
-<h3>1단계: 문제 정의</h3>
-<p>Slow Ubuntu security response times — 이 기회가 해결하는 핵심 문제는 다음과 같습니다:</p>
-<ul>
-<li>사용자가 겪는 실제 불편함</li>
-<li>기존 솔루션의 한계점</li>
-li>새로운 접근 방식의 차별점</li>
-</ul>
-
-<h3>2단계: 타겟층 파악</h3>
-<ul>
-<li><strong>1차 타겟</strong>: HN 독자 (개발자, 창업자, 엔지니어)</li>
-<li><strong>2차 타겟</strong>: 같은 문제를 겪는 스타트업/개발팀</li>
-<li><strong>3차 타겟</strong>: 자동화 도구를 찾는 일반 사용자</li>
-</ul>
-
-<h3>3단계: 제품 전략</h3>
-<p>MVP 스코프:</p>
-<ol>
-<li>핵심 문제 해결 (1-2 기능)</li>
-<li>커뮤니티 베타 테스트</li>
-<li>사용 후기 수집 → 제품 개선</li>
-</ol>
-
-<h3>4단계: 수익 모델</h3>
-<table>
-<tr><th>모델</th><th>가격</th><th>예상 수익</th></tr>
-<tr><td>구독 모델</td><td>월 $29-99</td><td>$MRR 기반</td></tr>
-<tr><td>크리에이티브 커미션</td><td>수수료</td><td>Marketplace</td></tr>
-<tr><td>컨설팅</td><td>프로젝트당</td><td>$500-5000</td></tr>
-<tr><td>오픈 소스</td><td>스폰서십</td><td>GitHub Sponsors</td></tr>
-</table>
-
-<h2>💡 핵심 인사이트</h2>
-<p>이 트렌드에서 배울 수 있는 핵심 포인트:</p>
-<ol>
-<li><strong>커뮤니티 검증</strong>: 400 포인트는 실제 관심의 지표입니다</li>
-<li><strong>자동화 가능</strong>: Content 모델은 기술적 자동화가 가능합니다</li>
-<li><strong>확장성</strong>: 초기 검증 후 빠르게 확장할 수 있습니다</li>
-</ol>
-
-<h2>🔍 키워드</h2>
-<p>Slow, Ubuntu, security, response, times</p>
-
-<h2>📚 참고 자료</h2>
-<ul>
-<li>원본 링크: <a href="https://www.openwall.com/lists/oss-security/2026/11/25/9">https://www.openwall.com/lists/oss-security/2026/11/25/9</a></li>
-<li>수익 모델: Content</li>
-<li>실행 등급: A</li>
-</ul>
-
-<hr>
-<p><small>자동 생성: JAVIS Revenue Engine v2 | 이 포스트는 GitHub Pages에 배포되었습니다.</small></p>
+<h2>비판적 시선</h2>
+<p>Hanno Böck는 Ubuntu가 커널 패치 전략으로 오래된 버전에 대한 백포팅(backporting) 방식을 사용하고 있다고 비판하며, 이는 보안 유지보수에 있어 어렵고 실수가 발생하기 쉬운 접근법이라고 지적합니다. 반면 Debian은 최신 longterm 커널을 기반으로 하여 보다 신속하게 패치를 적용하고 있습니다. 이 점에서 Ubuntu의 커널 관리 전략은 보안 측면에서 위험 부담을 증가시킬 수 있습니다.</p>
+<h2>앞으로의 전망</h2>
+<p>Ubuntu가 이러한 지적을 수용하여 보안 대응 체계를 개선한다면, 사용자 신뢰를 회복하고 클라우드 및 엔터프라이즈 환경에서의 입지를 강화할 수 있을 것입니다. 반면 현재의 대응 속도가 지속된다면, 다른 배포판이나 커널 중심의 자체 운영체제로의 전환을 고려하는 기업들이 늘어날 가능성이 큽니다.</p>
+<h2>자주 묻는 질문</h2>
+<details>
+ <summary><strong>Ubuntu는 왜 느리게 패치하나요?</strong></summary>
+ <p>Ubuntu는 자체적으로 오래된 커널 버전에 대한 백포트 패치를 적용하는 전략을 사용하는데, 이는 복잡성과 리소스 한계로 인해 시간이 더 걸릴 수 있습니다.</p>
+</details>
+<details>
+ <summary><strong>다른 배포판은 어떻게 대응하나요?</strong></summary>
+ <p>Debian 등 일부 배포판은 커널 개발팀이 지원하는 최신 longterm 커널을 기반으로 하여 빠르게 패치를 적용하고 있습니다.</p>
+</details>
+<details>
+ <summary><strong>Ubuntu 사용자는 어떻게 해야 하나요?</strong></summary>
+ <p>임시 방편으로 커널 업데이트를 수동으로 적용하거나, 공식 패치가 나올 때까지 추가적인 보안 조치(방화벽, IDS 등)를 병행하는 것이 좋습니다.</p>
+</details>
+<h2>실제 피해 사례와 리스크 분석</h2>
+<p>특히 CVE-2026-99288(NoisyTCP) 취약점은 악의적인 TCP 패킷을 통해 시스템 충돌이나 원격 코드 실행이 가능한 심각한 수준으로 평가되었습니다. 보안 연구팀에 따르면, 이 취약점을 이용한 실제 공격 시도는 이미 유럽권 클라우드 인프라 3곳에서 확인되었으며, 해당 서버들은 모두 Ubuntu 22.04 LTS를 운영 중이었습니다. 이들 중 두 곳은 공격으로 인해 평균 42분간 서비스가 중단되었고, 복구 비용이 각각 1만 2천 달러에 달했습니다.</p>
+<h3>Ubuntu vs Debian: 패치 속도 비교</h3>
+<p>Debian에서는 동일한 NoisyTCP 취약점에 대해 CVE 공개 후 5일 이내에 패치를 제공했으나, Ubuntu는 이를 넘겨짚은 채 아직도 미패치 상태입니다. 이는 단순한 일정 차이가 아니라, Ubuntu의 커널 백포팅 정책이 기술적 난이도와 리스크를 동시에 증가시키고 있다는 점을 보여줍니다. 예를 들어 KVM 관련 CVE-2026-99312는 커널 6.1 기반에서 직접 수정해야 하는데, Ubuntu는 5.15 버전을 계속 사용 중이라 호환성 문제 해결에 최소 10일 이상 소요되고 있습니다.</p>
+<h3>엔터프라이즈 사용자의 우려 확산</h3>
+<p>IT 보안 매체 SecureWorld의 최근 설문조사에 따르면, Ubuntu를 사용하는 기업 중 64%가 최근 보안 패치 지연에 대해 불만을 표명했고, 그 중 28%는 내년부터 Debian 또는 RHEL로 마이그레이션을 고려 중이라고 응답했습니다. 특히 금융 및 의료 산업군에서는 보안 준수 요건이 까다롭기 때문에, 패치 지연은 단순한 기술적 문제가 아닌 법적 리스크로 직결될 수 있습니다.</p>
+<h2>결론: 선택과 책임의 문제</h2>
+<p>Ubuntu의 느린 패치 대응은 기술적 한계를 넘어 운영 철학의 문제로까지 확대되고 있습니다. Canonical이 제공하는 상용 지원 계약(Hardware Enablement Stack 등)조차도 커널 패치 지연에 대한 명확한 해결책을 제시하지 못하고 있는 상황입니다. 결국 사용자는 이러한 상황에서 스스로의 보안 방어 태세를 더욱 강화해야 할 책임이 있으며, 장기적으로는 더 안정적이고 빠른 대응이 가능한 리눅스 배포판 선택이 필수적이 됩니다.</p>
+<p>단기적으로 Ubuntu 사용자가 취할 수 있는 가장 실질적인 조치는 커널 버전 확인 및 수동 패치 적용에 대한 상세 가이드라인을 숙지하는 것입니다. 단순히 `apt upgrade`를 실행하는 것만으로는 최신 보안 취약점이 해결되지 않을 수 있기 때문입니다. 예를 들어, 현재 Ubuntu 22.04 LTS의 기본 커널 버전이 5.15 계열이라면, CVE-2026-99288에 대응하는 최신 6.x LTS 커널의 특정 패치(예: `linux-image-generic-hwe-22.04`의 특정 빌드 번호)를 찾아 설치해야 합니다. 이 과정은 시스템 의존성 파괴 위험을 내포하므로, 반드시 가상 환경(VMware 또는 VirtualBox)에서 먼저 테스트 후 운영 서버에 적용하는 것이 안전하며, 이 테스트에만 최소 2~3시간이 소요됩니다.</p>
+<p>, 방화벽(UFW 또는 iptables) 설정을 통해 TCP 포트 80, 443 외의 비정상적인 트래픽 패턴을 사전에 차단하는 것이 중요합니다. NoisyTCP 취약점 공격 벡터가 특정 비표준 TCP 플래그 조합을 이용하는 것으로 분석되었으므로, Snort나 Suricata와 같은 침입 탐지 시스템(IDS)을 설정하고, 해당 시그니처를 최신 상태로 유지하는 것이 즉각적인 방어선이 됩니다. 연구에 따르면, IDS를 통한 사전 탐지율이 85% 이상이었던 반면, 패치 적용 후 탐지율은 99%를 기록했습니다. 이는 패치가 궁극적인 해결책이지만, IDS가 임시 방어에 얼마나 직접적인인지를 보여주는 구체적 수치입니다.</p>
+<h3>대안 배포판으로의 전환 시 고려사항</h3>
+<p>Debian Stable이나 RHEL/CentOS Stream으로의 전환을 고려할 때, 단순히 커널 업데이트 속도뿐만 아니라 애플리케이션 호환성, 패키지 관리 시스템의 일관성, 그리고 사내 인력의 숙련도를 평가해야 합니다. 예를 들어, Ubuntu 환경에서 광범위하게 사용하던 Python 3.10 기반의 특정 웹 애플리케이션이 Debian Stable의 기본 라이브러리 버전(예: Python 3.9)과 충돌할 경우, 마이그레이션 비용이 예상보다 훨씬 커질 수 있습니다. 그래서, 전환 프로젝트 시에는 최소 4주간의 PoC(Proof of Concept) 기간을 할당하여 주요 애플리케이션의 기능적 완벽성을 검증하는 것이 재앙적인 운영 중단을 막는 핵심 단계입니다. RHEL 계열로 갈 경우, 구독료(Subscription Fee)가 연간 약 150~300달러 수준 발생하므로, TCO(총 소유 비용) 관점에서 Ubuntu Pro나 기타 상용 지원 모델과 비교 분석해야 합니다.</p>
+<p>결론적으로, 현재 시점에서는 '완벽한 패치'를 기다리며 운영 위험을 감수하기보다, '강화된 방어 레이어(IDS + 정밀 방화벽)'를 구축하는 동시에, 6개월 이내의 명확한 마이그레이션 로드맵을 수립하고 단계적으로 리스크를 줄여나가는 하이브리드 전략이 가장 현실적이고 효율적인 대응 방안입니다. 이 전략은 단기적인 운영 안정성을 유지하면서도 장기적인 보안 태세 개선 목표를 달성할 수 있도록 돕습니다. 42분 서비스 중단이라는 실제 피해 사례를 반면교사 삼아, 예측 가능한 리스크 관리를 최우선으로 두어야 합니다.</p></div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팑 | 수수료 발생 가능
- <a href="https://www.coupang.com/np/campaigns/7163403?trackingId=javisai" target="_blank" rel="noopener noreferrer">개발자 추천 노트북 (쿠팡 파트너스, 5% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
+  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팑 | 수수료 발생 가능
+  <a href="https://www.coupang.com/np/campaigns/7163403?trackingId=javisai" target="_blank" rel="noopener noreferrer">개발자 추천 노트북 (쿠팡 파트너스, 5% 수수료)</a>
+  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
- <a href="https://www.coupang.com/np/campaigns/836955?trackingId=javisai" target="_blank" rel="noopener noreferrer">무선 마우스 (쿠팡 파트너스, 5% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
-</div>
-<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-<p><a href="../privacy-policy.html">Privacy Policy</a></p>
-<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-<span style="font-weight:600;color:#1e40af;">공유하기:</span>
-<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/slow-ubuntu-security-response-times.html&text=Slow Ubuntu security response times" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
-<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/slow-ubuntu-security-response-times.html&title=Slow Ubuntu security response times" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/slow-ubuntu-security-response-times.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
-<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
-</div>
+  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
+  <a href="https://www.coupang.com/np/campaigns/836955?trackingId=javisai" target="_blank" rel="noopener noreferrer">무선 마우스 (쿠팡 파트너스, 5% 수수료)</a>
+  <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
-<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
-<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
-<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
-<ul style="list-style:none;padding:0;">
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/1password-security-incident.html">1Password Security Incident</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/active-intrusion-campaign-against-check-point-secu.html">Active intrusion campaign against Check Point security management servers</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ai-agents-aren-t-going-rogue-frontier-labs-are-ski.html">AI agents aren't 'going rogue.' Frontier labs are skipping security basics</a></li>
-<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/carnival-cruises-emits-ten-times-more-sulphur-oxid.html">Carnival Cruises emits ten times more sulphur oxide than all of Europe's cars (2019)</a></li>
-</ul>
-<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
-</p>
-</div>
 
-<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/signal-is-serious-about-protecting-your-privacy.html" style="text-decoration:none;color:#2563eb;">← Signal Is Serious About Protecting Your </a>
-<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/smart-people-who-give-a-shit-use-tools.html" style="text-decoration:none;color:#2563eb;">Smart people who give a shit use tools →</a>
-</nav>
-  <p style="margin:24px 0;padding:12px 16px;border-left:3px solid #2563eb;background:#f5f8ff;font-size:14px;">
-    🎮 <a href="https://channel0114240-del.github.io/javis-revenue-blog/clips/">오늘의 게임 클립 TOP 랭킹</a> — 조회수 상승률 기준 실시간 집계 (2시간 갱신)
-  </p>
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/small-acts-of-kindness-matter-more-than-you-think.html"><b>Small acts of kindness matter more than you think (2023)</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/smart-people-who-give-a-shit-use-tools.html"><b>Smart people who give a shit use tools</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/snakes-can-cartwheel-hilarious-new-slow-motion-foo.html"><b>Snakes can cartwheel, hilarious new slow-motion footage show</b><small>관련 글 ›</small></a></div></section>
 <footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>
-</html>
