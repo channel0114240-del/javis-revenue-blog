@@ -56,12 +56,12 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
 <p>단순한 3회 재시도(Retry 3 times) 방식은 네트워크 일시 오류를 잡을 수는 있으나, 과부하 상태의 제공자에게 불필요한 부하를 주어 서비스 전체를 악화시킬 수 있습니다. 최신 전략은 지수 백오프(Exponential Backoff)와 지터(Jitter)를 결합하는 것입니다. 예를 들어, 첫 실패 시 1초 대기, 다음 실패 시 2초, 그 다음 4초를 대기하되, 여기에 0에서 1초 사이의 무작위 지터(예: 2초 ± 0.5초)를 추가함으로써 동시다발적인 재시도 폭주를 방지합니다. , '멱등성(Idempotency)'이 보장되지 않는 요청(예: 결제 API 호출)에 대해서는 무조건 재시도하지 않고, 에러 코드가 4xx 계열(클라이언트 오류)일 경우 즉시 폴백하도록 로직을 분기해야 합니다. 5xx 계열(서버 오류)에 대해서만 지수 백오프를 적용하는 것이 가장 안전하며, 이 모든 로직은 15분 이상의 연속적인 동일 에러 발생 시, 해당 제공자를 일시적으로 블랙리스트에 올려 외부 모니터링팀에 알리고 수동 검토를 유도하는 '자가 격리' 기능을 포함해야 서비스의 자가 복구 능력을 극대화할 수 있습니다. 이 정교화된 대응 체계 덕분에 실제 운영 환경에서는 평균 장애 복구 시간이 5분에서 30초 이내로 단축되는 사례가 다수 확인되었습니다.</p></div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
   <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/350034?trackingId=javisai" target="_blank" rel="noopener noreferrer">재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)</a>
+  재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
   <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/534633?trackingId=javisai" target="_blank" rel="noopener noreferrer">초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)</a>
+  초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
 

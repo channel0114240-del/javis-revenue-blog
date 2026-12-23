@@ -53,12 +53,12 @@ all_providers_exhausted:openrouter:unusable(alive=0,quota=0,dead=0,stub=0),apine
 <p>직접적인인 비상 대응을 위해, 단순한 횟수 기반 블랙리스트(3회 연속 실패 시 제외) 외에, 지수 이동 평균(Exponential Moving Average, EMA) 기반의 이상 감지 로직을 도입해야 합니다. EMA는 최근의 실패 경향성을 과거의 안정적인 평균치와 가중 평균하여 판단하므로, 일시적인 네트워크 불안정(1~2회)과 구조적 공급자 문제(끊임없는 오류)를 명확히 구분할 수 있습니다. 예를 들어, 지난 1시간 동안의 평균 성공률이 98% 이상이던 공급자가 갑자기 70% 미만으로 하락할 경우, 즉시 해당 공급자에 대한 트래픽 할당 비율을 0%로 낮추고, 5분간의 '웜업(Warmup)' 기간을 거친 후, 10% 비율로 재시험을 수행해야 합니다. 이 자동 복구 루프의 목표는 다운타임 99.9% 방지뿐만 아니라, 수동 개입에 필요한 평균 복구 시간(MTTR)을 30분에서 2분 이내로 단축하는 것입니다. 구체적으로, 모니터링 스택(Prometheus/Grafana)에서 `provider_err` 발생 시, 해당 메트릭을 트리거하여 Ansible 또는 Terraform을 통해 해당 공급자에 할당된 큐 크기(Queue Size)를 0으로 설정하고, 로드 밸런서 설정 파일(e.g., Nginx/Envoy Config)을 1분 내에 동적으로 업데이트하는 파이프라인이 구축되어야 합니다. 이는 수동 검토 과정을 생략하고, 시스템이 스스로 가장 건강한 경로를 선택하게 만드는 자율 복구 시스템의 핵심 요소입니다. 성공적인 전환 시, 전체 서비스 가용성은 99.99% 수준으로 상향 조정될 수 있습니다.</p></div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
   <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/350034?trackingId=javisai" target="_blank" rel="noopener noreferrer">재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)</a>
+  재테크 베스트셀러 도서 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
   <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
-  <a href="https://www.coupang.com/np/campaigns/534633?trackingId=javisai" target="_blank" rel="noopener noreferrer">초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)</a>
+  초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
 
