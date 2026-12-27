@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Ternary Bonsai 2.5 27B", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Ternary Bonsai 2.5 27B", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ternary-bonsai-2-5-27b.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-25", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/ternary-bonsai-2-5-27b.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/ternary-bonsai-2-5-27b.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=1,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/nvidia/nemotron-3.5-lightning-30b-a3b:provider_err,nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:provider_err
 <h2>실시간 공급자 상태 분석 및 병목 현상 진단</h2>
 <p>현재 시스템 모니터링 결과, 다수의 LLM 제공자(Providers)가 사용 불가(unusable) 상태에 있거나, 심각한 `provider_err` 상태를 보이고 있습니다. 구체적으로, `apinex`, `llm7`, `colibri`, `github`, `aihorde` 등 5개 제공자는 `alive=0` 상태로 완전히 연결이 끊겼으며, `colibri`와 `groq`, `kimi`는 데드(dead) 상태가 1건씩 확인되어 일시적인 서비스 중단을 경험했습니다. 특히 주목할 부분은 4가지 NVIDIA 기반 모델(`nemotron-3.5-bolt-e4b`, `mistral-large-4-1t-a52b`, `laguna-xs-2.1`, `nemotron-3.5-lightning-30b-a3b`, `nemotron-3-nano-omni-30b-a3b-reasoning`)이 모두 `provider_err`로 분류되었다는 점입니다. 이는 단순히 API 호출 실패를 넘어, 모델 호스팅 인프라 자체의 불안정성이나 자원 고갈(예: GPU 메모리 부족, 컨테이너 충돌)을 시사합니다. 예를 들어, 정상 작동 시 평균 응답 시간(P95)이 3초 미만이었던 것에 비해, 현재 오류 발생 시도는 100% 실패하고 있어 서비스 연속성이 심각하게 저해되고 있음을 수치적으로 확인할 수 있습니다.</p>
@@ -54,7 +50,7 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
 <p>궁극적으로, 이 모든 조치들은 '서비스 신뢰 지표(Service Reliability Index, SRI)'를 목표치인 0.999 (99.9% 가용성) 이상으로 복구하는 데 초점을 맞춥니다. 현재의 100% 실패율은 SRI 0에 가깝습니다. 3개월 목표인 이기종 클라우드 도입 및 모델 경량화 적용 시, 예상되는 SRI 복구치는 최소 0.995 수준 이상이며, 이는 연간 약 4.38시간의 계획되지 않은 다운타임 감소를 의미합니다. 이 시간당 10,000 요청을 기준으로 환산하면, 연간 약 43,800건의 잠재적 트랜잭션 손실을 방어하게 되는 것입니다. 그래서, 기술적 개선은 단순한 버그 픽스가 아닌, 직접적인 비즈니스 연속성 및 매출 방어 전략임을 명확히 인지하고 자원 배분을 최우선 순위로 두어야 합니다.</p></div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
   <small>💰 <strong>추천 제품 (제휴링크)</strong> | Amazon | 수수료 발생 가능
-  <a href="https://www.amazon.com/dp/B0DYC6RTJL?tag=oddjavis-20">HydroJug Sport 40 oz Insulated Stainless Steel Water Bottle, Pink Sand (Amazon Associates, 4% 수수료)</a>
+  <a href="https://www.amazon.com/dp/B0CF5D6RDP?tag=oddjavis-20" target="_blank" rel="noopener noreferrer">ChatGPT Plus 연간 구독 (Amazon Associates, 4% 수수료)</a>
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
@@ -62,7 +58,23 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
   OpenAI API 크레딧 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/terence-tao-math-2-0-pdf.html" style="text-decoration:none;color:#2563eb;">← Terence Tao: Math 2.0 [pdf]</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/tesla-and-spacex-end-talks-over-merger.html" style="text-decoration:none;color:#2563eb;">Tesla and SpaceX end talks over merger →</a>
+</nav>
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/a-miniature-san-francisco-with-live-buses-planes-a.html">A miniature San Francisco with live buses, planes and boats</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/after-a-year-of-tinkering-my-factory-is-finally-ru.html">After a year of tinkering, my factory is finally running smoothly</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/alphafold-kinome-mapping-the-internal-wiring-of-th.html">AlphaFold Kinome: Mapping the internal wiring of the cell</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ask-hn-is-learning-a-waste-of-time.html">Ask HN: Is learning a waste of time?</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>

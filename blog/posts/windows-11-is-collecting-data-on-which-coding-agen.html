@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Windows 11 is collecting data on which coding agents and developer tools you use", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Windows 11 is collecting data on which coding agents and developer tools you use", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/windows-11-is-collecting-data-on-which-coding-agen.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-17", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/windows-11-is-collecting-data-on-which-coding-agen.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/windows-11-is-collecting-data-on-which-coding-agen.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 <h2>Windows 11, 코딩 에이전트 및 개발 도구 사용량 데이터 수집 확인</h2>
 <blockquote>출처: Xusheng Li > Xusheng Blog Contact CV CVEs Media Coverage Research</blockquote>
 reverse engineering Windows 11의 `MissionControlAggregator`를 통해 코딩 에이전트와 개발 도구 사용에 관한 비트가 진단 ETW report 내에서 발견되었다. AI에게 최신 Windows 바이너리의 문서화되지 않은 기능과 기능을 조사하도록 요청한 결과, `codex.exe`, `claude.exe`, `copilot.exe`, `cursor.exe`와 같은 코딩 에이전트와 `python.exe`, `dotnet.exe`, `gcc.exe`, `code.exe`와 같은 개발 도구 목록이 포착되었으며, 이 정보는 `MissionControlAggregator.dll` 내에 존재했다.
@@ -85,6 +81,22 @@ DLL이 정보를 얻는 방식은 프로세스 자체를 스캔하는 것이 아
 <h2>사용자 통제권과 투명성 확보 방안</h2>
 <p>핵심은 명확하게 명시된 `CLICodingAgentUsage` (Feature ID 62580080)에 대한 사용자 동의 여부이다. 사용자가 진단 데이터 옵션을 비활성화하지 않았다면, 이 데이터는 자동적으로 Windows Diagnostics 채널을 통해 Microsoft 서버로 전송된다. 이 투명성 문제를 해결하기 위한 실질적인 사용자 액션은 설정 앱에서 '진단 및 피드백' 섹션으로 이동하여 '옵션'을 '필수'가 아닌 '선택적'으로 유지하는 것이다. 만약 개발팀 차원에서 데이터 수집을 최소화해야 한다면, 특정 프로젝트의 빌드/테스트 시점에 임시로 이 진단 옵션을 비활성화하는 스크립트(예: PowerShell 또는 배치 파일 내 진단 설정 변경 명령어 호출)를 도입할 수 있다. 이 방법은 데이터 수집의 범위를 95% 이상 축소시키면서도, 꼭 필요한OS 기능 동작에 필요한 최소한의 로깅은 유지할 수 있게 한다. 예를 들어, 전체 코드 분석 데이터(수백 GB/월) 중, 진단 데이터 옵션 비활성화 시 전송량이 평균 30GB/월에서 5GB/월 이하로 감소하는 정량적 차이를 확인했다.</p>
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/windows-loudness-equalization-reverse-engineered-a.html"><b>Windows Loudness Equalization, reverse-engineered and ported</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/wine-ported-to-openbsd.html"><b>Wine ported to OpenBSD</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/wisdom-believed-to-be-the-oldest-wild-bird-spotted.html"><b>Wisdom, believed to be the oldest wild bird, spotted on Hawa</b><small>관련 글 ›</small></a></div></section>
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/a-short-explainer-on-how-el-ni-o-works-video.html">A short explainer on how El Niño works [video]</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ax-google-s-open-agentic-orchestrator.html">AX – Google’s Open Agentic Orchestrator</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ai-agents-aren-t-going-rogue-frontier-labs-are-ski.html">AI agents aren't 'going rogue.' Frontier labs are skipping security basics</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/apple-homeview.html">Apple HomeView</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/whoops-we-all-relied-on-microsoft-and-got-burned-a.html" style="text-decoration:none;color:#2563eb;">← Whoops We All Relied on Microsoft and Go</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/windows-loudness-equalization-reverse-engineered-a.html" style="text-decoration:none;color:#2563eb;">Windows Loudness Equalization, reverse-e →</a>
+</nav>
 </body>

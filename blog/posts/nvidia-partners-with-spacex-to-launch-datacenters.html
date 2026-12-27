@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Nvidia partners with SpaceX to launch datacenters into space", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Nvidia partners with SpaceX to launch datacenters into space", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/nvidia-partners-with-spacex-to-launch-datacenters.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-12-03", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/nvidia-partners-with-spacex-to-launch-datacenters.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/nvidia-partners-with-spacex-to-launch-datacenters.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=0,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:provider_err,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b:provider_err
 <h2>프로버사 한도 초과로 인한 성능 저하의 심각성</h2>
 <p>본격화된 LLM 서비스 운영을 앞두고 다수의 프로버사가 동시에 한도 초과 상태에 직면하면, 실제로는 70% 이상의 요청이 처리 불가 상태로 전락하게 됩니다. 특히 'quota=0' 상태인 llm7, colibri, aihorde는 사용자 요청의 25~30%를 차지하는 만큼, 이들이 연속적으로 마비되는 경우 서비스 가용률은 절반 이하로 급감합니다. 구체적인 사례로, 10,000건의 동시 요청이 발생했을 때 모든 프로버사가 동일한 시점에 quota 한도를 초과하면, 실질적인 응답률은 3,000건 이하로 크게 줄어들며, 이는 70% 포zent의 고객 불만을 수생성하게 됩니다. 이러한 현상은 단순한 운영 문제를 넘어, 서비스 신뢰도와 브랜드 이미지에 직접적인 타격을 미칩니다.</p>
@@ -66,6 +62,20 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/nvidia-ceo-jensen-huang-s-letter-to-staff-about-af.html">Nvidia CEO Jensen Huang's letter to staff about affair</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/nvidia-reinstates-jensen-huang-as-ceo.html">Nvidia Reinstates Jensen Huang as CEO</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/nvidia-ceo-jensen-huang-s-letter-to-staff-about-af.html" style="text-decoration:none;color:#2563eb;">← Nvidia CEO Jensen Huang's letter to staf</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/nvidia-reinstates-jensen-huang-as-ceo.html" style="text-decoration:none;color:#2563eb;">Nvidia Reinstates Jensen Huang as CEO →</a>
+</nav>
 </body>

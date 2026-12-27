@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "WorldTUI: I trained a 360M model to pretend to be a terminal", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: WorldTUI: I trained a 360M model to pretend to be a terminal", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-10-23", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/worldtui-i-trained-a-360m-model-to-pretend-to-be-a.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 <h2>WorldTUI: 터미널을 모사하는 360M 모델의 등장</h2>
 Simon Edwardsson이 개발하여 공개한 WorldTUI는 3.6억 개의 파라미터를 가진 언어 모델을 파인튜닝하여 터미널처럼 작동하도록 만든 프로젝트입니다. 실제 셸이나 파일시스템이 백엔드에 존재하지 않으며, 사용자가 키를 누를 때마다 모델이 화면이 어떻게 변해야 하는지 예측하는 방식으로 동작합니다. 이 모델은 파일을 생성하고, vim과 tmux를 실행하며, 스네이크(snake) 게임을 플레이할 수 있고, 보통 몇 가지 명령어 이전의 입력 내용도 기억해 냅니다. 가장 큰 성과는 스스로의 실수를 수정하는 법을 학습하고 화면 행을 병렬로 디코딩하는 능력을 갖추게 된 점입니다. 데모는 WebGPU와 물리적 키보드가 지원되는 데스크톱 브라우저 환경을 위해 설계되었으며, 크롬(Chrome)이나 엣지(Edge) 브라우저에서 가장 잘 작동합니다. 현대적인 스마트폰에서도 구동은 가능하지만 느리게 작동합니다.
 <blockquote>출처: https://simedw.github.io/blog/2026/10/21/world-model-terminal.html</blockquote>
@@ -83,6 +79,22 @@ WorldTUI 프로젝트에서 사용된 모델 규모와 핵심 구성 요소를 �
 사용자 정의 시작 화면 기능을 예로 들면, 행과 열 수를 조절하여 특정 크기의 터미널 환경을 생성할 수 있습니다. 예를 들어 40행 80열로 설정하면 모델은 이 크기에 맞춰 출력을 렌더링하며, `echo "Hello, World!"`와 같은 명령어 실행 시 텍스트가 화면 중앙에 배치되도록 처리합니다. 하지만 실제 셸에서는 문자열 길이에 따라 줄 바꿈이 자동으로 발생할 수 있어, 모델의 레이아웃 추론과 실제 출력 간에 미세한 차이가 존재할 수 있습니다.
 최종적으로, 이 프로젝트가 시도한 것은 단순한 명령어 실행을 넘어, 텍스트 기반의 인터랙티브 환경을 시각화하고자 하는 시도입니다. 다만, 매번 다른 시간, 파일 시스템 상태, 또는 사용자 입력 패턴에 따라 다변화된 응답을 생성하는 것은 여전히 과제로 남아 있습니다.
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/worst-car-rental-ever.html"><b>Worst Car Rental Ever</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/writing-a-paper-is-no-longer-a-signal.html"><b>Writing a paper is no longer a signal</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/wtf-ubuntu.html"><b>WTF Ubuntu?</b><small>관련 글 ›</small></a></div></section>
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/openpilot-1-0.html">OpenPilot 1.0</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/pancreatic-cancer-halted-by-virus-injection-in-thr.html">Pancreatic cancer halted by virus injection in three patients</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/sharing-ai-progress-in-mathematics.html">Sharing AI progress in mathematics</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html">Show HN: I built a game where you are an LLM's subagent</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/woman-faces-six-years-in-prison-over-cash-app-acco.html" style="text-decoration:none;color:#2563eb;">← Woman faces six years in prison over Cas</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/worst-car-rental-ever.html" style="text-decoration:none;color:#2563eb;">Worst Car Rental Ever →</a>
+</nav>
 </body>

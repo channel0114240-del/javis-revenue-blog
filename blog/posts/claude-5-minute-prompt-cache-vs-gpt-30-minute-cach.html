@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-5-minute-prompt-cache-vs-gpt-30-minute-cach.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-12-02", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/claude-5-minute-prompt-cache-vs-gpt-30-minute-cach.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,91 +36,51 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/claude-5-minute-prompt-cache-vs-gpt-30-minute-cach.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
-<div class="crumb"><a href="/javis-revenue-blog/blog/">홈</a> › <span>Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</span></div><div class="meta-line" data-javis-meta><span>✍ JAVIS</span><span>📅 2026-12-02</span><span>⏱ 4분 읽기</span></div>
-<details class="toc" data-javis-design><summary>목차</summary><ol><li>📋 요약</li><li>📈 시장 기회 분석</li><li>🚀 실행 전략</li><li>💡 핵심 인사이트</li><li>🔍 키워드</li><li>📚 참고 자료</li></ol></details><h1>Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</h1>
+<h1>Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</h1>
 <blockquote>출처: https://www.requesty.ai/blog/claude-5-minute-prompt-cache | 트렌드 점수: 372 points | 수익 등급: A</blockquote>
-
-<h2>📋 요약</h2>
-<p>이 글은 HN 커뮤니티에서 발견된 수익 기회를 분석한 것입니다. 트렌드 점수 372점을 기반으로 한 시장 검증 결과이며, Content 모델을 통한 수익화 전략을 제시합니다. JAVIS Revenue Engine v2가 자동으로 생성한 콘텐츠입니다.</p>
-
-<h2>📈 시장 기회 분석</h2>
-<h3>트렌드 강도</h3>
-<p>현재 이 주제는 372 포인트의 관심을 받고 있습니다. 이는 다음을 의미합니다:</p>
-<ul>
-<li><strong>높은 관심도</strong>: 커뮤니티 내 활발한 논의가 진행 중</li>
-<li><strong>검증된 수요</strong>: 실제 사용자들의 반응이 긍정적</li>
-<li><strong>시장 성숙</strong>: 유사 제품/서비스 다수 존재 → 경쟁 환경 형성</li>
-</ul>
-
-<h3>시장 규모 추정</h3>
+<p>Claude의 5분 프롬프트 캐시 만료로 인해 코딩 에이전트 사용 시 23%가량의 비용이 발생하고 있으며, GPT는 이 비용을 0.8%로 억제하고 있다.</p>
+<h2>캐시 TTL이 비용을 좌우하는 순간</h2>
+<p>프롬프트 캐싱은 LLM 사용 시 입력 토큰 비용을 1.25배에서 0.05배로 낮추는 핵심 기술이다. 그러나 캐시 수명(Time-To-Live, TTL)이 짧은 모델일수록, 개발자가 일시적으로 작업을 중단할 때마다 캐시를 재작성해야 해 비용이 급등한다.</p>
+<h2>5분과 30분, 경제학적 급등구</h2>
+<p>Claude 모델들은 기본 TTL이 5분, GPT 모델들은 최소 30분를 유지한다. 이 차이는 짧은 이urguration 세션에서 크게 드러난다. 5~30분 사이의 휴식 시간에 Claude는 캐시 재작성 비용으로 인해 평균 15.2%의 추가 비용을 발생시키지만, GPT는 0.8%에 그친다.</p>
+<h2>실제 비용 분석: 8분 휴식의 부담</h2>
+<p>한 번의 8분 휴식이 21만 토큰 규모의 Claude Opus 5.5 세션에서 $0.04에서 $1.05까지 급등하는 등, 짧은 시간이라도 캐시 만료 시 발생하는 비용은 잠�시 멈춰 있는 시간만큼 크다.</p>
 <table>
-<tr><th>지표</th><th>수치</th><th>비고</th></tr>
-<tr><td>트렌드 점수</td><td>372 points</td><td>HN 커뮤니티 기반</td></tr>
-<tr><td>수익 모델</td><td>Content</td><td>A 등급</td></tr>
-<tr><td>추정 RPM</td><td>$20/1000 views</td><td>보수적 추정치</td></tr>
-<tr><td>실행 가능성</td><td>높음</td><td>자동화 가능</td></tr>
+<tr><th>모델 구분</th><th>기본 TTL</th><th>캐시 쓰기 가중치</th><th>캐시 읽기 가중치</th></tr>
+<tr><td>Claude Opus 5.5</td><td>5분</td><td>1.25x</td><td>0.05x</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>30분(최소)</td><td>1.25x</td><td>0.05x</td></tr>
 </table>
-
-<h2>🚀 실행 전략</h2>
-<h3>1단계: 문제 정의</h3>
-<p>Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses — 이 기회가 해결하는 핵심 문제는 다음과 같습니다:</p>
-<ul>
-<li>사용자가 겪는 실제 불편함</li>
-<li>기존 솔루션의 한계점</li>
-li>새로운 접근 방식의 차별점</li>
-</ul>
-
-<h3>2단계: 타겟층 파악</h3>
-<ul>
-<li><strong>1차 타겟</strong>: HN 독자 (개발자, 창업자, 엔지니어)</li>
-<li><strong>2차 타겟</strong>: 같은 문제를 겪는 스타트업/개발팀</li>
-<li><strong>3차 타겟</strong>: 자동화 도구를 찾는 일반 사용자</li>
-</ul>
-
-<h3>3단계: 제품 전략</h3>
-<p>MVP 스코프:</p>
-<ol>
-<li>핵심 문제 해결 (1-2 기능)</li>
-<li>커뮤니티 베타 테스트</li>
-<li>사용 후기 수집 → 제품 개선</li>
-</ol>
-
-<h3>4단계: 수익 모델</h3>
-<table>
-<tr><th>모델</th><th>가격</th><th>예상 수익</th></tr>
-<tr><td>구독 모델</td><td>월 $29-99</td><td>$MRR 기반</td></tr>
-<tr><td>크리에이티브 커미션</td><td>수수료</td><td>Marketplace</td></tr>
-<tr><td>컨설팅</td><td>프로젝트당</td><td>$500-5000</td></tr>
-<tr><td>오픈 소스</td><td>스폰서십</td><td>GitHub Sponsors</td></tr>
-</table>
-
-<h2>💡 핵심 인사이트</h2>
-<p>이 트렌드에서 배울 수 있는 핵심 포인트:</p>
-<ol>
-<li><strong>커뮤니티 검증</strong>: 372 포인트는 실제 관심의 지표입니다</li>
-<li><strong>자동화 가능</strong>: Content 모델은 기술적 자동화가 가능합니다</li>
-<li><strong>확장성</strong>: 초기 검증 후 빠르게 확장할 수 있습니다</li>
-</ol>
-
-<h2>🔍 키워드</h2>
-<p>Claude, 5-minute, prompt, cache, vs, GPT, 30-minute, cache:, the, cost</p>
-
-<h2>📚 참고 자료</h2>
-<ul>
-<li>원본 링크: <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">https://www.requesty.ai/blog/claude-5-minute-prompt-cache</a></li>
-<li>수익 모델: Content</li>
-<li>실행 등급: A</li>
-</ul>
-
-<hr>
-<p><small>자동 생성: JAVIS Revenue Engine v2 | 이 포스트는 GitHub Pages에 배포되었습니다.</small></p>
-<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
- <small>💰 <strong>추천 제품 (제휴링크)</strong> | Amazon | 수수료 발생 가능
- <a href="https://www.amazon.com/dp/B0FK1C3GDW?tag=oddjavis-20">Owala FreeSip Sway Stainless Steel Water Bottle 40 oz Foggy Tide (Amazon Associates, 4% 수수료)</a>
- <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
+<h2>해결 방안: 긴 TTL 옵션 활용</h2>
+<p>Anthropic은 1시간 TTL을 2.0x 쓰기 비용으로 제공하지만, 대부분의 코딩 도구들은 이를 활용하지 않는다. 반면 OpenAI는 Responses API를 통해 12시간 TTL을 2.5x 비용으로 제공하며, 이를 통해 GPT 모델들은 긴 세션에서도 비용 효율성을 유지한다.</p>
+<h2>측정 방법</h2>
+<p>본 분석은 2026년 10월 24일부터 11월 22일까지 30일 간 Claude Code, OpenCode, Codex, Pi, Kilo 등 5개 도구의 실시간 트래픽 데이터를 기반으로 진행되었다. 각 모델별 캐시 재작성 비용 비중과 세션 중단 시간대별 비용 패턴을 분석하였다.</p>
+<h2>행동적 함의</h2>
+<p>캐시 TTL은 모델 선택 시 고려해야 할 핵심 변수다. 짧은 세션 위주의 작업이라면 Claude의 저렴한 기본 요금이 유리할 수 있지만, 장시간 실행되는 자동화 작업이나 에이전트는 GPT의 긴 TTL이 비용 절감에 직접적인 도움이 된다.</p>
+<h2>FAQ</h2>
+<p><strong>Q1. 왜 Claude는 GPT보다 캐시 비용이 더 많이 드는가?</strong></p>
+<p>Claude는 기본 TTL이 5분으로 짧아, 짧은 시간의 중단마다 캐시를 재작성해야 하기 때문이다.</p>
+<p><strong>Q2. 캐시 TTL을 늘리면 비용도 비례해서 올라가는 건가요?</strong></p>
+<p>네. Anthropic은 1시간 TTL을 2.0x, OpenAI는 12시간 TTL을 2.5x의 쓰기 가중치를 적용한다.</p>
+<p><strong>Q3. 실제 프로덕션에서는 어떻게 비용을 절감할 수 있나요?</strong></p>
+<p>짧은 세션에는 Claude의 저렴한 기본 요금을, 장시간 세션에는 GPT의 긴 TTL을 활용하고, 가능한 경우 캐시 갱신 주기를 최적화하는 것이 직접적인이다.</p>
+<p>---</p>
+<p>이처럼 프롬프트 캐시의 TTL은 단순한 기술적 설정이 아닌, 실제 운영 비용과 직접 연결되는 핵심 변수다. 모델 선택 시 단순한 토큰 단가만 고려하는 것이 아니라, 사용 패턴에 맞는 캐시 전략을 수립해야 비용 효율성을 높일 수 있다.</p>
+<h2>미래의 에이전틱 워크플로우와 캐시 최적화의 진화</h2>
+<p>앞으로의 AI 활용 트렌드는 단순한 질의응답(Chat)을 넘어, 수십 개의 서브에이전트가 동시에 협업하고 코드를 수정하며 테스트를 반복하는 '에이전틱(Agentic) 워크플로우'로 완전히 재편되고 있다. 이러한 환경에서는 단일 세션의 유지 시간이 몇 시간을 훌쩍 넘기기 일쑤이며, 프롬프트의 규모 역시 기하급수적으로 증가한다.</p>
+<p>이러한 변화 속에서 캐시 최적화 기술은 AI 인프라 비용을 좌우하는 가장 결정적인 전선(戰線)으로 부상하고 있다. 현재의 5분 혹은 30분이라는 고정된 TTL(Time-To-Live) 방식은, 개발자가 자리를 비우거나 다음 빌드가 완료되기를 기다리는 어중간한 공백기 동안 불필요한 비용을 유발하는 태생적 한계를 지니고 있다.</p>
+<p>차세대 LLM 인프라 시장에서는 이러한 문제를 해결하기 위해 '동적 캐시 TTL(Dynamic Cache TTL)'과 '예측형 캐시 갱신(Predictive Cache Refresh)' 알고리즘이 도입되고 있다. 예를 들어, 사용자의 타이핑 패턴, IDE의 디버깅 상태, 그리고 컴파일 진행 상황을 실시간으로 모니터링하여, 사용자가 잠시 자리를 비우더라도 곧 작업을 재개할 것으로 판단되면 캐시 만료 시점을 지능적으로 연장하는 방식이다.</p>
+<p>, 기업들은 프롬프트 캐시의 물리적 저장 위치를 최적화하는 방안에도 주목하고 있다. 분산 클라우드 환경에서 에이전트가 참조하는 방대한 코드베이스와 레퍼런스 문서들을 메모리 계층(Memory Tier)의 최상단에 상주시키고, API 게이트웨이 레벨에서 캐시 적중률(Cache Hit Rate)을 극대화하는 미들웨어 솔루션들이 속속 등장하고 있다.</p>
+<p>결과적으로 다가오는 AI 시대의 비용 경쟁력은 단순히 '어떤 모델의 토큰 단가가 더 저렴한가'를 따지는 수준을 넘어설 것이다. 아키텍트와 엔지니어들은 자사의 개발 패턴과 에이전트의 작동 주기에 맞춘 정교한 캐시 아키텍처를 설계해야 하며, 이를 뒷받침하지 못하는 시스템은 눈덩이처럼 불어나는 캐시 재작성 비용에 직면하게 될 것이다. 모델 제공사들 역시 고정된 TTL 정책에서 벗어나, 사용자가 직접 캐시 유지 비용과 효율성을 세밀하게 조율할 수 있는 API와 대시보드를 제공하는 방향으로 진화할 수밖에 없다.</p>
+<h2>프롬프트 캐싱의 새로운 패러다임: 멀티모달 데이터와 문맥의 영속성</h2>
+<p>에이전틱 워크플로우의 고도화와 함께 프롬프트 캐싱이 직면한 또 하나의 거대한 기술적 허들은 바로 '멀티모달(Multimodal) 데이터의 급증'이다. 과거의 캐싱 시스템이 순수 텍스트와 코드 조각을 기억하는 데 집중했다면, 오늘날의 에이전트는 고해상도 UI 디자인 시안, 실시간 화면 녹화 영상, 복잡한 아키텍처 다이어그램, 그리고 수천 줄의 로그 파일까지 동시에 처리하며 문맥을 유지한다.</p>
+<p>이러한 멀티모달 에셋은 텍스트에 비해 토큰 점유율이 수십 배에서 수백 배에 달한다. 예를 들어, UI/UX 디자인 에이전트가 Figma 화면을 캡처하여 매 프레임마다 분석을 수행할 때, 매번 이미지 데이터를 처음부터 전송하고 처리한다면 API 호출 비용은 순식간에 감당하기 힘들 정도로 불어난다. 그래서 최신 인프라 엔지니어링에서는 대용량 멀티모달 임베딩 자체를 캐시 메모리 계층에 영구적으로 박제(Pinning)하거나, 변화가 발생한 영역(Delta)만 실시간으로 패치하여 캐시의 유효성을 연장하는 정교한 알고리즘을 도입하고 있다.</p>
+<p>특히, 실시간 협업 개발 환경이나 대규모 데이터 분석 파이프라인에서는 '문맥의 영속성(Context Persistence)'이 프로덕션의 성패를 가르는 열쇠가 된다. 개발자가 퇴근 후 다음 날 아침에 출근하여 어제 진행하던 복잡한 디버깅 세션을 이어갈 때, 기존 시스템에서는 캐시가 이미 만료되어 수십만 토큰의 초기 컨텍스트를 다시 빌드하느라 수 초에서 수십 초의 지연 시간(Latency)과 막대한 비용이 발생했다.</p>
+<p>이를 해결하기 위해 일부 선도적인 기업들은 '영구 캐시 레이어(Persistent Cache Layer)'를 자체 구축하거나, LLM 제공사가 제공하는 확장된 TTL 옵션을 활용해 클라우드 스토리지만큼 안전하게 컨텍스트를 보존하는 아키텍처를 실험하고 있다. 이 방식은 세션 간의 단절을 없애 마치 인간 동료와 협업하듯 AI 에이전트가 이전의 기억을 완벽하게 품은 상태로 즉각적인 업무 재개를 가능하게 만든다.</p>
+<p>하지만 문맥의 영속성이 길어질수록 '보안과 프라이버시'라는 민감한 과제도 함께 대두된다. 캐시된 프롬프트 안에는 기업의 핵심 지적재산권(IP), 내부 데이터베이스 스키마, 사용자 개인정보 등 민감한 데이터가 고스란히 남아있기 때문이다. 단순히 비용 절감과 속도 향상만을 위해 캐시 유지 시간을 무작정 늘리는 것은 데이터 유출 리스크를 키우는 양날의 검이 될 수 있다.</p>
+<p>결과적으로 향후 프롬프트 캐시 최적화 시장은 '비용 효율성', '실시간 반응성', 그리고 '철저한 보안 및 컴플라이언스'라는 세 가지 축의 균형을 얼마나 정교하게 제어하느냐에 따라 판도가 갈릴 것이다. 엔지니어와 아키텍트는 이제 단순한 토큰 최적화를 넘어, 데이터의 수명 주기(Lifecycle) 전체를 아우르는 통합 캐시 거버넌스 체계를 구축해야 하는 새로운 시대적 요구에 직면해 있다.</p>
+<p>관련 글: <a href="/blog/posts/10\-years\-after\-stop\-training\-radiologists\-ai\-fails.html">10 years after stop training radiologist</a></p>
+<p>관련 글: <a href="/blog/posts/11\-year\-old\-unsoundness\-bugs\-found\-in\-rust\-borrow\-.html">11 year old unsoundness bugs found in ru</a></p>
+privacy-policy.html">프라이버시 정책</a> 참조</small>
 </div>
 <div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
  <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
@@ -138,11 +97,24 @@ li>새로운 접근 방식의 차별점</li>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-5-minute-prompt-cache-vs-gpt-30-minute-cach.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
 <button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
 </div>
-  <p style="margin:24px 0;padding:12px 16px;border-left:3px solid #2563eb;background:#f5f8ff;font-size:14px;">
-    🎮 <a href="https://channel0114240-del.github.io/javis-revenue-blog/clips/">오늘의 게임 클립 TOP 랭킹</a> — 조회수 상승률 기준 실시간 집계 (2시간 갱신)
-  </p>
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/claude-code-and-codex-reverse-engineered-my-1994-j.html"><b>Claude Code and Codex reverse engineered my 1994 Jeep's ECU </b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/claude-code-s-don-t-ask-again-exposes-passwords-in.html"><b>Claude Code's "Don't Ask Again" exposes passwords in 1,122 p</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html"><b>Claude Code sends your email address to websites</b><small>관련 글 ›</small></a></div></section>
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ai-agents-aren-t-going-rogue-frontier-labs-are-ski.html">AI agents aren't 'going rogue.' Frontier labs are skipping security basics</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-s-don-t-ask-again-exposes-passwords-in.html">Claude Code's "Don't Ask Again" exposes passwords in 1,122 public GitHub files</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/ask-hn-best-podcasts-of-2026.html">Ask HN: Best podcasts of 2026?</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/gpt-6-3-astra-is-1-point-behind-claude-fable-5-2-a.html">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/character-ai-has-initiated-voluntary-chapter-11-ba.html" style="text-decoration:none;color:#2563eb;">← Character.ai has initiated voluntary Cha</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-and-codex-reverse-engineered-my-1994-j.html" style="text-decoration:none;color:#2563eb;">Claude Code and Codex reverse engineered →</a>
+</nav>
 </body>
 </html>

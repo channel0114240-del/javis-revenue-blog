@@ -26,7 +26,6 @@
 <link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-guitoro-a-virtual-guitar-you-strum-with-yo.html" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
 
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "Article", "headline": "Show HN: Guitoro, a virtual guitar you strum with your keyboard", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Show HN: Guitoro, a virtual guitar you strum with your keyboard", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-guitoro-a-virtual-guitar-you-strum-with-yo.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-10-14", "inLanguage": "ko" }
@@ -38,9 +37,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/show-hn-guitoro-a-virtual-guitar-you-strum-with-yo.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=1,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:provider_err,nvidia/qwen/qwen4-35b-a3b:provider_err
 <h2>다중 LLM 환경에서의 리소스 고갈 현상 분석 및 대응 전략</h2>
 <p>위의 상태 보고서에서 관찰되듯이, 특정 LLM 제공자들(예: apinex, llm7, colibri, groq, kimi)이 ‘unusable’ 상태에 놓이면서 쿼리 처리 능력이 급격히 저하되고 있습니다. 특히 `colibri`의 경우 `dead=1` 상태는 단순히 사용량 제한이 아닌, 서비스 자체의 일시적 또는 영구적 연결 실패를 의미하며, 이는 시스템의 복원력을 심각하게 위협합니다. 반면, `github`의 `stub=1` 상태는 연결 대기 상태를 나타내며, 이는 네트워크 지연이나 인증 문제와 관련될 수 있습니다. 중요한 것은, 현재 시스템이 단일 장애 지점(Single Point of Failure, SPoF) 위험에 노출되어 있다는 점입니다. 만약 사용자가 `nvidia/mistralai/mistral-large-4-1t-a52b`와 같이 `provider_err` 상태인 주요 모델에 의존하고 있다면, 전체 애플리케이션의 응답 시간이 수백 밀리초에서 수 초 이상 지연될 수 있습니다. 예를 들어, 정상적인 환경에서 300ms 내외로 응답이 나오던 NLP 태스크가 리소스 고갈 시 5초 이상 지연되는 현상은 사용자 경험(UX) 측면에서 치명적입니다.</p>
@@ -79,6 +75,21 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html">Show HN: I built a game where you are an LLM's subagent</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/llm-agents-work-for-their-parent-companies-not-for.html">LLM agents work for their parent companies, not for you</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-hackerbooks-hackertube-but-for-books-menti.html">Show HN: HackerBooks – HackerTube, but for books mentioned on HN</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/shipping-jpeg-xl-in-chrome.html" style="text-decoration:none;color:#2563eb;">← Shipping JPEG XL in Chrome</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-hacker-times-a-new-york-times-inspired-ver.html" style="text-decoration:none;color:#2563eb;">Show HN: Hacker Times, a New York Times- →</a>
+</nav>
 </body>

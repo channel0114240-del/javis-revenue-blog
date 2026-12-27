@@ -26,7 +26,6 @@
 <link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/brood-war-bench.html" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/brood-war-bench.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,9 +33,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/brood-war-bench.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 <h2>Brood War Bench의 배경과 탄생</h2>
 Brood War Bench는 Ben Swerdlow가 개발한 프로젝트로, 친구들과 함께 즐기기 위해 에이전트를 통해서만 플레이할 수 있도록 만든 StarCraft 버전을 실험하면서 시작되었습니다. 스타크래프트를 몇 번 해보지 않은 친구들이 이 버전으로 의외로 좋은 성적을 거두는 것을 발견하면서 Ben Swerdlow는 의문을 품게 되었습니다. 친구들에게 비결을 묻자, 그들은 별다른 조작을 하지 않고 에이전트에게 공격을 지시했으며 에이전트가 알아서 작은 군대를 만들고 전면 공격을 수행했다고 답했습니다. 이 경험은 AI 모델들이 스스로 어디까지 도달할 수 있는지 호기심을 자극했고, 그 결과물이 바로 Brood War Bench가 되었습니다.
 <blockquote>출처: https://github.com/benswerdlow/broodwarbench</blockquote>
@@ -48,6 +44,22 @@ Brood War Bench를 통해 테스트된 모든 모델은 아직 초보자 수준�
 <h3>기술적 세부 분석과 모델별 차이</h3> 
 테스트된 모델들의 행동 패턴은 그 결과적으로 지속 가능한 경제 구조를 만드는 데 있어 큰 차이를 보여주었습니다. Grok 모델의 경우, 단순히 매크로 운영만을 추구하는 대신, 때로는 전혀 다른 전략적 방향성을 선택하기도 했습니다. 예를 들어, Grok 4.6은 G003 게임에서 마린 3기를 생산한 후, 이 유닛들을 전혀 사용하지 않고 게임을 마무리하는 식의 행동을 보였습니다. 이는 단순히 유닛을 생산하는 것 이상의, 아무리 낮은 노력으로도 실행 가능한 전략을 선택하려는 시도로 해석될 수 있습니다. 반면 Codex 모델은 여러 서브에이전트를 활용해 역할 분담을 시도했지만, 이 과정에서 예산 관리, 군대 조정, 경제 확충 사이의 우선순위 조정이 미흡해졌습니다. 예를 들어, Codex 5.6 Terra는 일방적으로 치즈 전략을 추진하다가 실패하면, 남은 자원으로 남은 Command Center를 따져 반대편 끝으로 이동하는 것처럼, 비효율적인 자원 재배치 전략을 반복했습니다. Grok 4.6과 달리 이 모델은 후임전 전략을 시도할 때 일관성을 보이지만, 그 과정에서 매크로 운영 자체가 느리게 전개되었습니다. 특히 G043 게임에서는 11,138개의 추론 토큰이 소모되었음에도 불구하고, 전투 유닛이 하나도 생산되지 않은 가운데, 43분 동안 아무런 전략적 실천이 없었다는 점은, 추론 자체가 충분히 효율화되지 못했음을 시사합니다. Grok 4.6의 경우, 짧은 행동 간격이 긴 유휴 시간으로 이어지지 않도록 위한 시도가 있었으나, 실제로는 그 반대 효과를 낳았습니다. 전략적 판단력이 충분히 발달하지 않은 상태에서 높은 추론 비용을 부담하는 모델은 오히려 일관성 있는 행동을 제한할 수밖에 없었습니다. 이러한 현상은 AI 에이전트가 복잡한 환경 속에서 추론 자원을 어떻게 배분하느냐에 따라 성능이 크게 좌우됨을 보여줍니다.
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/bugmenot-has-closed.html"><b>BugMeNot has closed</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/button-sounds-collection-of-professionally-recorde.html"><b>Button Sounds – collection of professionally-recorded button</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/california-to-require-businesses-to-provide-custom.html"><b>California to require businesses to provide customers with h</b><small>관련 글 ›</small></a></div></section>
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/opencode-2-0.html">OpenCode 2.0</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-i-built-a-game-where-you-are-an-llm-s-suba.html">Show HN: I built a game where you are an LLM's subagent</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/the-usaid-files.html">The USAID Files</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/wisdom-believed-to-be-the-oldest-wild-bird-spotted.html">Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/bring-back-netbooks-please.html" style="text-decoration:none;color:#2563eb;">← Bring back netbooks please</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/bugmenot-has-closed.html" style="text-decoration:none;color:#2563eb;">BugMeNot has closed →</a>
+</nav>
 </body>

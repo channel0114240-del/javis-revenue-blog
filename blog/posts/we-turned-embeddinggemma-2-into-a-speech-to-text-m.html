@@ -26,7 +26,6 @@
 <link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-turned-embeddinggemma-2-into-a-speech-to-text-m.html" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
 
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "Article", "headline": "We turned EmbeddingGemma 2 into a speech-to-text model", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: We turned EmbeddingGemma 2 into a speech-to-text model", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-turned-embeddinggemma-2-into-a-speech-to-text-m.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-10-14", "inLanguage": "ko" }
@@ -38,9 +37,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/we-turned-embeddinggemma-2-into-a-speech-to-text-m.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 <h2>EmbeddingGemma 2의 새로운 활용: Speech-to-Text 모델로의 변신</h2>
 <blockquote>출처: [제공되지 않았으므로 생략]</blockquote>
 Google의 EmbeddingGemma 2는 본래 embedding model로 설계되었으나, 이 프로젝트에서는 이를 speech-to-text model로 변환하는 데 성공했습니다. 이 변환의 핵심은 EmbeddingGemma 2가 텍스트, 이미지, 오디오, 비디오를 하나의 shared space에 통합하는 multimodal embedding model이라는 점에 있습니다. 사용자가 단어를 소리 내어 말하면, 해당 오디오는 쓰인 단어 근처에 위치하게 되며, 이 공간을 활용하여 음성 인식이 가능해졌습니다. 이 기술의 가장 주목할 만한 성과는 base MacBook Air에서 1시간 분량의 오디오를 약 13초 만에, 완전히 온디바이스(entirely on device)로 처리했다는 점입니다.
@@ -90,6 +86,22 @@ EmbeddingGemma 2의 audio encoder는 원형 그대로 유지되며, 핵심은 'r
 <h3>사용자 경험(UX) 고도화: 피드백 루프 구축과 멀티모달 확장 가능성</h3>
 현재의 '드롭' 또는 'Option + 말하기' 방식은 직관적이나, 사용자가 자신의 오류 사례를 시스템에 피드백할 수 있는 채널이 부재합니다. 향후 업데이트에서는 사용자가 잘못 인식된 텍스트를 클릭하고 '수정' 버튼을 누르면, 해당 수정 내용(원본 오디오 클립 + 사용자 수정 텍스트)이 익명화 처리되어 향후 모델 재훈련 데이터셋에 기여할 수 있는 'Active Learning' 기능을 탑재할 예정입니다. 이는 수동적인 사용을 능동적인 모델 개선 참여로 전환시킵니다. 더 , 단순 STT를 넘어, 녹취된 오디오에 담긴 화자의 감정(Tone: 격앙, 차분, 지루함)을 감지하고 이를 텍스트 메타데이터에 포함하는 감성 분석(Sentiment Analysis) 모듈을 추가하여, 회의록이 단순한 스크립트가 아닌 '상황 기록'으로서의 가치를 갖추도록 멀티모달 기능을 확장할 계획입니다. 예를 들어, "회의 중 A가 격앙된 어조로 반박함"과 같은 메타 정보가 함께 제공되어, 텍스트만으로는 파악 불가능했던 회의의 역학 관계를 사용자에게 제공할 수 있습니다. 이러한 진화는 단순한 음성 인식을 넘어, AI를 활용한 비즈니스 통찰력 추출 단계로의 도약을 의미합니다.
 
-<section class="related" data-javis-design><h3>관련 글</h3><div class="related-grid"><a class="related-card" href="/javis-revenue-blog/blog/posts/what-happened-to-silicon-valley.html"><b>What Happened to Silicon Valley?</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/what-happened-to-the-snowden-archive.html"><b>What happened to the Snowden archive</b><small>관련 글 ›</small></a><a class="related-card" href="/javis-revenue-blog/blog/posts/what-is-gridifcation.html"><b>What Is Gridifcation</b><small>관련 글 ›</small></a></div></section>
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/opencode-2-0.html">OpenCode 2.0</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/openpilot-1-0.html">OpenPilot 1.0</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/opentpu-an-open-source-ai-accelerator-developed-by.html">OpenTPU – An open-source AI accelerator, developed by AI</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/private-equity-is-making-pet-care-worse-vets-and-o.html">Private equity is making pet care worse, vets and owners say</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/we-call-upon-congress-to-protect-open-source-and-o.html" style="text-decoration:none;color:#2563eb;">← We call upon Congress to protect open so</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/what-happened-to-silicon-valley.html" style="text-decoration:none;color:#2563eb;">What Happened to Silicon Valley? →</a>
+</nav>
 </body>

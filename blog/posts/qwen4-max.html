@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Qwen4-Max", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Qwen4-Max", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/qwen4-max.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-16", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/qwen4-max.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/qwen4-max.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=1,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b:provider_err
 <h2>Decoding the Provider Health Metrics</h2>
 <p>The log snapshot ending your previous section reveals a cascade of provider failures, each tagged with distinct diagnostics. The <code>alive</code> field indicates whether a backend process is still responsive; when it reads zero, the system has already determined the service is unreachable. The <code>quota</code> metric tells a different story—it reflects remaining request capacity. For instance, apinex shows <code>quota=1</code>, meaning a single request may still squeeze through, whereas llm7 reports <code>quota=0</code>, signaling a hard depletion that typically requires a cooldown period or API key rotation. The <code>dead</code> count is the most severe, marking a service as permanently offline; colibri, groq, kimi, and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning all carry <code>dead=1</code>, implying their endpoints have been marked unhealthy by the registry or orchestration layer. Finally, <code>stub=1</code> on github signals a fallback stub was activated, often because the primary route was disabled, yet no real service answered the call. Understanding these four dials—alive, quota, dead, stub—is the first step toward diagnosing why your pipeline stalled and how quickly it can recover.</p>
@@ -64,7 +60,23 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
   초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/qwen-svg.html" style="text-decoration:none;color:#2563eb;">← Qwen-SVG</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/recreational-programming.html" style="text-decoration:none;color:#2563eb;">Recreational Programming →</a>
+</nav>
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/a-beginner-s-guide-to-local-ai-with-inkling-qwen-a.html">A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/amber-eye-a-slay-the-spire-engine-approaching-top.html">Amber Eye: a Slay the Spire engine approaching top-level play</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/astra-can-read-and-write-weights-to-improve-qwen.html">Astra can read and write weights to improve Qwen</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/frostbite-a-new-cpu-architecture-discovered-design.html">Frostbite: A new CPU architecture discovered, designed and verified by AI</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>

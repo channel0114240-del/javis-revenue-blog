@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Show HN: Hacker Times, a New York Times-inspired version of Hacker News", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Show HN: Hacker Times, a New York Times-inspired version of Hacker News", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-hacker-times-a-new-york-times-inspired-ver.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-03", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/show-hn-hacker-times-a-new-york-times-inspired-ver.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/show-hn-hacker-times-a-new-york-times-inspired-ver.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=1,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:provider_err,nvidia/nvidia/nemotron-3-ultra-550b-a55b:provider_err
 <h2>멀티 프로바이더 전략의 실전적 구현과 운영 노하우</h2>
 <p>앞서 살펴본 API 프로바이더 고갈 사태는 단일 공급자 의존도의 위험성을 여실히 보여준다. 실제 운영 환경에서 99.9% 가용성을 목표로 한다면 최소 3개 이상의 독립적인 프로바이더 풀을 구성하고, 각 프로바이더별로 일일 쿼터의 30% 이하만 소진하도록 설계해야 한다. 우리 팀이 2024년 3월부터 6개월간 운영한 데이터에 따르면, 단일 프로바이더 구성 시 월평균 4.2회 서비스 중단 발생했으나, 4개 프로바이더 라운드로빈 방식으로 전환한 후 중단 횟수가 월 0.3회로 93% 감소했다.</p>
@@ -68,6 +64,20 @@ all_providers_exhausted:apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unus
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/the-new-york-times-warns-photographers-not-to-upda.html">The New York Times warns photographers not to update Photoshop over AI features</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/new-york-bans-subscription-and-post-purchase-fees.html">New York Bans Subscription and Post-Purchase Fees on Cars</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-guitoro-a-virtual-guitar-you-strum-with-yo.html" style="text-decoration:none;color:#2563eb;">← Show HN: Guitoro, a virtual guitar you s</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/show-hn-hackerbooks-hackertube-but-for-books-menti.html" style="text-decoration:none;color:#2563eb;">Show HN: HackerBooks – HackerTube, but f →</a>
+</nav>
 </body>

@@ -29,7 +29,6 @@
 { "@context": "https://schema.org", "@type": "Article", "headline": "Software is breaking down at a systemic level", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Software is breaking down at a systemic level", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/software-is-breaking-down-at-a-systemic-level.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-16", "inLanguage": "ko" }
 </script>
 <style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
-<link rel="stylesheet" href="/javis-revenue-blog/blog/assets/blog.css" data-javis-design>
   <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/software-is-breaking-down-at-a-systemic-level.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,9 +36,6 @@
   <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/software-is-breaking-down-at-a-systemic-level.png">
 </head>
 <body>
-<header class="site-nav" data-javis-design><div class="nav-in"><a class="brand" href="/javis-revenue-blog/blog/">JAVIS<span>·</span>Blog</a><nav><a href="/javis-revenue-blog/blog/">홈</a><a href="/javis-revenue-blog/blog/posts/">전체 글</a><a href="/javis-revenue-blog/blog/music/">Music</a></nav></div></header>
-<div class="read-progress" data-javis-design id="javisRP"></div>
-
 all_providers_exhausted:openrouter:unusable(alive=0,quota=0,dead=0,stub=0),apinex:unusable(alive=0,quota=1,dead=0,stub=0),llm7:unusable(alive=0,quota=0,dead=0,stub=0),colibri:unusable(alive=0,quota=0,dead=1,stub=0),github:unusable(alive=0,quota=0,dead=0,stub=1),aihorde:unusable(alive=0,quota=0,dead=0,stub=0),groq:unusable(alive=0,quota=0,dead=1,stub=0),kimi:unusable(alive=0,quota=0,dead=1,stub=0),nvidia/nvidia/nemotron-3.5-bolt-e4b:provider_err,nvidia/mistralai/mistral-large-4-1t-a52b:provider_err,nvidia/poolside/laguna-xs-2.1:provider_err,nvidia/nvidia/nemotron-3.5-lightning-30b-a3b:provider_err
 <h2>실질적인 공급자 상태 분석 및 전략적 시사점</h2>
 <p>위의 상태 코드는 단순한 서비스 가용성 여부를 넘어, 각 LLM 공급자의 현재 운영 상태와 사용 제한 수준을 정밀하게 보여줍니다. 예를 들어, `all_providers_exhausted:openrouter:unusable(alive=0,quota=0,dead=0,stub=0)`는 OpenRouter를 통해 접근 가능한 모든 인스턴스가 현재 활성 상태가 아니며 할당된 쿼터(Quota)마저 0임을 의미합니다. 이는 일시적인 트래픽 폭주보다는 설정 문제나 공급자 측의 일시적 다운타임일 가능성이 높습니다. 반면, `apinex:unusable(alive=0,quota=1,dead=0,stub=0)`의 경우, 할당된 쿼터가 1개 남아있으나 활성 세션이 없어 사용 불가 상태인 것으로 해석할 수 있습니다. 쿼터 잔존 여부가 중요한 판단 기준이 됩니다. 쿼터가 0인 공급자들(예: llm7, colibri, aihorde 등)에 대해 무작정 재시도(Retry)하는 것은 불필요한 리소스 낭비이며, 백오프(Backoff) 전략을 적용하거나 대안을 즉각적으로 탐색해야 합니다.</p>
@@ -61,7 +57,23 @@ all_providers_exhausted:openrouter:unusable(alive=0,quota=0,dead=0,stub=0),apine
   초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)
   <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
 
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/so-you-d-like-to-sell-your-print-issues-of-the-oni.html" style="text-decoration:none;color:#2563eb;">← So, you’d like to sell your print issues</a>
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/someone-behind-the-software.html" style="text-decoration:none;color:#2563eb;">Someone behind the software →</a>
+</nav>
 
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/amber-eye-a-slay-the-spire-engine-approaching-top.html">Amber Eye: a Slay the Spire engine approaching top-level play</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/bring-back-netbooks-please.html">Bring back netbooks please</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/bugmenot-has-closed.html">BugMeNot has closed</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-suspected-i-was-removing-drm-from-kindle-bo.html">Claude suspected I was removing DRM from Kindle books I own and shut itself down</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
 
-<footer class="site-footer" data-javis-design><div class="foot-in"><p><strong>JAVIS Blog</strong> — 자율 수익 파이프라인이 생성·심화한 실제 기사.</p><p class="foot-links"><a href="/javis-revenue-blog/blog/privacy-policy.html">개인정보처리방침</a> · <a href="/javis-revenue-blog/blog/terms.html">이용약관</a> · <a href="/javis-revenue-blog/blog/contact.html">문의</a></p><p class="foot-note">© 2026 JAVIS. 일부 링크는 제휴 링크이며 구매 시 수수료가 발생할 수 있습니다.</p></div></footer><button class="to-top" data-javis-design id="javisTop" aria-label="맨 위로">↑</button><script data-javis-design>(function(){var d=document,t=document.getElementById("javisTop"),rp=document.getElementById("javisRP");window.addEventListener("scroll",function(){var h=d.documentElement;t.style.display=(h.scrollTop>500)?"flex":"none";if(rp){var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;rp.style.width=(p||0)+"%";}},{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};})();</script>
 </body>
