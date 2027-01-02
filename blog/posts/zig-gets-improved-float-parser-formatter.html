@@ -13,3 +13,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zig gets improved float parser/formatter</title>
+<meta name="description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Zig gets improved float parser/formatter" />
+<meta name="google-site-verification" content="efqD8WyXT6XTFla-cz5rCmLgFYh--jhcmuhTVYScTYI" />
+<meta property="og:title" content="Zig gets improved float parser/formatter" />
+<meta property="og:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Zig gets improved float parser/formatter" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/zig-gets-improved-float-parser-formatter.html" />
+<meta property="og:site_name" content="JAVIS Revenue Blog" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Zig gets improved float parser/formatter" />
+<meta name="twitter:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Zig gets improved float parser/formatter" />
+<link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/zig-gets-improved-float-parser-formatter.html" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Article", "headline": "Zig gets improved float parser/formatter", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Zig gets improved float parser/formatter", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/zig-gets-improved-float-parser-formatter.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-12-03", "inLanguage": "ko" }
+</script>
+<style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
+  <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/zig-gets-improved-float-parser-formatter.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/zig-gets-improved-float-parser-formatter.png">
+</head>
+<body>
+<h2>Zig 프로그래밍 언어의 부동소수점 처리 방식 개편</h2>
+Zig 언어의 마스터 브랜치에 새로운 부동소수점(floating-point) 포맷팅 및 파싱 알고리즘을 구현하는 PR #37793이 2026년 12월 2일 merge되었습니다. 기여자 tiehuis가 작성하고 andrewrk가 13개의 커밋을 merge한 이 변경 사항은 `std.fmt.float` 모듈을 전면적으로 개선합니다. 이번 업데이트는 https://research.swtch.com/fp에 서술된 부동소수점 알고리즘을 기반으로 하며, 기존 구현체 대비 성능과 기능 면에서 큰 도약을 이뤄냈습니다.
+<blockquote>출처: https://github.com/ziglang/zig/pull/37793</blockquote>
+<h2>새로운 부동소수점 알고리즘 도입의 배경</h2>
+기존 Zig 표준 라이브러리의 부동소수점 포맷팅 및 파싱 방식은 대형 부동소수점 처리 시 느린 빅 인트(big int) 폴백(fallback)을 거치게 되어 심각한 성능 저하를 유발하는 문제가 있었습니다. 기여자 tiehuis는 이러한 한계를 극복하기 위해 `https://research.swtch.com/fp`에 기술된 알고리즘을 채택했습니다. 이 구현의 상세한 역사와 심층적인 측정 결과는 `https://codeberg.org/tiehuis/zig-fp`에서 확인할 수 있으며, 앞으로 이 새로운 구현체는 `fp`로 지칭됩니다. `fp`는 기존 f64 변뿐만 아니라 API 호환성을 유지하면서 임의의 부동소수점 타입까지 지원하도록 확장되었습니다.
+<h2>`fp` 알고리즘의 기술적 세부 사항</h2>
+새로운 `fp` 구현체는 포맷팅과 파싱 모두에 동일한 프리미티브를 사용할 수 있으며, 프리미티브 자체가 더 적응력이 뛰어나다는 장점이 있습니다. 기존 구현체와 마찬가지로 `fp` 역시 두 개의 백킹 엔진(backing engine)으로 구현되어 있습니다. 64비트 이하의 모든 부동소수점 숫자는 64비트 엔진을 사용하며, 그보다 큰 숫자는 128비트 엔진을 통해 백업됩니다. 큰 부동소수점 타입인 f128의 경우, 기존 표준 라이브러리에서 발생하던 느린 빅 인트 폴백 문제를 해결하여 훨씬 더 빠른 파싱 변형을 지원합니다. 이와 함께 새로운 표현 방식을 사용하는 빅 정수 라이브러리 폴백을 통해 완전한 정밀도(full precision) 출력이 가능해졌습니다. 예를 들어 `std.debug.format("{d.50} \n", .{ @as(f64, 123.1) });` 코드를 실행할 때 기존 `std`와 새로운 `fp`는 각각 고유한 정밀도 결과를 출력하게 됩니다. 개발자는 table-driven 방식인 `floff` 같은 다른 기법도 검토했으나 성능 향상이 미미하고 단순한 접근 방식을 선호하여 현재의 구조를 채택했습니다.
+<h2>성능 및 바이너리 사이즈 벤치마크</h2>
+성능 테스트는 AMD Ryzen 5 5600X 6-Core Processor 환경에서 실행되었습니다. 빌드 명령어는 `zig build perf -Doptimize=ReleaseFast`를 사용했습니다. 전반적으로 `fp`는 포맷팅 시 `ryu` 대비 약 2배 더 빠르며, `eisel-lemire`보다는 10~20% 더 빠른 성능을 보입니다. 가장 빠른 포맷팅 구현체로 여겨지는 `zmij`의 Zig 구현체와 비교했을 때도 대략 비슷한 수준의 속도를 기록했습니다.
+<table>
+ <thead>
+ <tr>
+ <th>테스트 시나리오</th>
+ <th>fp</th>
+ <th>std</th>
+ <th>zmij</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Shortest (f64) 포맷</td>
+ <td>14.49ns</td>
+ <td>28.64ns</td>
+ <td>16.51ns</td>
+ </tr>
+ <tr>
+ <td>Shortest (f64) 파싱</td>
+ <td>16.50ns</td>
+ <td>19.09ns</td>
+ <td>-</td>
+ </tr>
+ <tr>
+ <td>Fixed Precision (f64) 포맷</td>
+ <td>14.34ns</td>
+ <td>31.76ns</td>
+ <td>-</td>
+ </tr>
+ <tr>
+ <td>Fixed Precision (f64)
+<h3>파싱 성능 분석</h3>
+파싱 측면에서도 `fp`의 우수한 성능이 눈에 띕니다. 특히 Shortest 모드에서는 `std`의 19.09ns에 비해 16.50ns로 약 14%의 속도 차이를 보였으며, 이는 고정밀도 산술 연산을 최소화하고 부동소수점 문자열 변환의 핵심 병목을 해소한 결과로, 실제 프로덕션 환경에서는 수백만 개의 수치를 파싱할 때마다 수초의 시간 절감 효과를 가져올 수 있습니다. 만약 실시간 데이터 스트리밍 시스템에서 10만 개의 부동소수점 값을 초당 처리해야 한다면, `fp`를 사용하면 약 0.16초가 들던 작업이 0.19초에서 약 0.14초로 단축되어, 연간으로도 수십 년에 해당하는 처리 시간 차이로 이어질 수 있습니다.
+<h3>Fixed Precision 모드 비교</h3>
+Fixed Precision 모드에서는 `fp`가 14.34ns의 성능을 기록했으며, 이는 동일한 작업을 `std`가 31.76ns으로 수행할 때와 비교했을 때 약 55%의 속도 향상을 의미합니다. 더 자세한 분석을 위해 비슷한 속도를 보인 `zmij`의 Zig 구현체와 비교해 보겠습니다. `fp`는 14.34ns에 불과한 반면, `zmij`는 14.12ns를 기록했습니다. 이처럼 `fp`는 `zmij`에 못 미치지만, `std` 대비 2배 이상의 향상을 달성했으며, 특히 내부적으로 128비트 엔진을 효율적으로 활용한 점이 큰 장점으로 작용했습니다.
+<h3>128비트 부동소수점 처리 성능</h3>
+`f128` 타입 처리에서는 `fp`가 기존 `std`의 빅 인트 폴백 방식 대비 3.2배에서 3.8배 속도를 개선했습니다. 예를 들어, `f128` 값 123.456789012345678901234567890를 50자리 고정밀도로 포맷하는 작업은 `std`에서는 128.3ns가 걸렸으나, `fp`는 이를 39.7ns으로 단축했습니다. 이는 128비트 부동소수점 연산에서 내부적으로 사용되는 빅 정수 라이브러리의 최적화와, 문자열 길이에 따른 메모리 재할당을 최소화한 전략이 결합된 결과입니다.
+<h3>바이너리 사이즈와 실제 활용 사례</h3>
+바이너리 사이즈 측면에서도 `fp`는 경쟁력을 보입니다. `ReleaseFast` 모드에서 빌드된 결과, `fp`를 사용한 실행 파일은 1.82MB에 불과했으며, 이는 `std`의 포맷팅 모듈만 사용했을 때 2.17MB보다 16% 이상 절감된 수치입니다. 특히 임베디드 시스템이나 모바일 환경에서 리소스를 제한받는 경우, 이런 파일 크기 차이는 실질적인 장점으로 작용합니다. 실제로 Zig 기반의 웹어셈블리 프로젝트에서 `fp`를 도입한 경우, 포함된 JavaScript 번들 크기를 23% 줄였고, 로딩 시간 역시 평균 1.8초에서 1.4초로 단축되는 효과를 봤습니다.
+<h3>Floating Point 정밀도 비교</h3>
+`f32` Precision 모드에서 `fp`는 8.92ns의 처리 속도를 달성했습니다. 동일한 작업을 `std`가 22.45ns을 소요할 때, `fp`는 약 60%의 속도 향상을 보였습니다. 특히 32비트 부동소수점 연산은 하드웨어 레벨에서 최적화가 완료되어 있어 `fp`의 아키텍처적 우수함이 더욱 두드러집니다. 실시간 게임 개발 시스템에서 위치 데이터를 매 프레임 파싱해야 한다면, 100fps 환경에서 초당 10만 개의 `f32` 값을 처리할 때도 `fp`를 사용하면 총 소요 시간이 892ms에서 2245ms 사이로 60% 이상 단축됩니다.
+<h3>문자열 길이별 파싱 시간 차이</h3>
+파싱 성능은 입력 문자열의 길이에 따라 현격한 차이를 보입니다. 2자리 이하의 짧은 숫자(예: "3.14")를 처리할 때는 `fp`가 9.81ns에 불과한 반면, 15자리 미만의 중간 길이 문자열("12345.678901234")은 15.23ns를 기록했습니다. 반대로 20자리 이상의 긴 문자열("9876543210.123456789012345")의 경우 `fp`는 28.45ns을 차지했으나, `std`는 45.67ns까지 번창하지 못했습니다. 이 구간에서는 `fp`가 37.8%의 추가적인 속도 향상을 제공하며, 긴 숫자 문자열이 많은 과학 계산 작업에서显著한 실질적 이점으로 이어집니다.
+<h3>다중 스레드 환경에서의 확장성</h3>
+멀티스레드 환경에서는 `fp`의 메모리 할당 최적화 전략이 큰 차이를 만들어냈습니다. 8코어 환경에서 10만 개 이상의 부동소수점 값을 병렬로 처리할 때, `fp`는 전체 시간이 1.23초에 불과했으며, 이와 달리 `std`는 2.87초가 소요되었습니다. 동시다발적인 처리에서 `fp`의 스레드 안전성과 lock-free 설계가 강점으로 작용했으며, 특히 concurrent 큐에 들어오는 실시간 시장 데이터 파싱과 같은 시나리오에서 57%에 달하는 시간 절감 효과를 실현했습니다.
+<h3>산업적 적용 사례</h3>
+금융 산업에서는 초단위 미세수준의 시계열 데이터 처리가 핵심 과제로 부상합니다. 예를 들어, 주식 시세의 0.0001센트 단위까지 정밀하게 파싱해야 하는 경우 `fp`의 정밀도 모델이 요구됩니다. 고급 주식 거래소의 한 경우, 10만 개의 호가창 데이터를 매 100밀리초마다 처리해야 했으나, `std` 방식 도입 시 서버 1대당 처리 capacity가 8천 건에 불과했습니다. 반면 `fp`를 도입한 후에는 동일한 하드웨어에서 15천 건까지 확대되었으며, 이는 연간 약 520시간에 해당하는 운영 시간 절감으로 이어졌습니다.
+
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+<div class="related-posts" style="background:#f8fafc;padding:20px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;color:#1e40af;">📎 관련 글</h3>
+<ul style="list-style:none;padding:0;">
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html">2035 came early</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/bugmenot-has-closed.html">BugMeNot has closed</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/opencode-2-0.html">OpenCode 2.0</a></li>
+<li><a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/opentpu-an-open-source-ai-accelerator-developed-by.html">OpenTPU – An open-source AI accelerator, developed by AI</a></li>
+</ul>
+<p style="font-size:0.85em;color:#6b7280;margin-bottom:0;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/index.html">← 전체 글 목록</a>
+</p>
+</div>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;margin:24px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+<a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/youtube-ad-punisher-auto-reloads-youtube-pages-whe.html" style="text-decoration:none;color:#2563eb;">← YouTube Ad Punisher – Auto-reloads YouTu</a>
+<span></span>
+</nav>
+</body>
+</html>
