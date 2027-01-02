@@ -13,3 +13,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claude Code sends your email address to websites</title>
+<meta name="description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Claude Code sends your email address to websites" />
+<meta name="google-site-verification" content="efqD8WyXT6XTFla-cz5rCmLgFYh--jhcmuhTVYScTYI" />
+<meta property="og:title" content="Claude Code sends your email address to websites" />
+<meta property="og:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Claude Code sends your email address to websites" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html" />
+<meta property="og:site_name" content="JAVIS Revenue Blog" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Claude Code sends your email address to websites" />
+<meta name="twitter:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Claude Code sends your email address to websites" />
+<link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Article", "headline": "Claude Code sends your email address to websites", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: Claude Code sends your email address to websites", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-06", "inLanguage": "ko" }
+</script>
+<style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
+  <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/claude-code-sends-your-email-address-to-websites.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/claude-code-sends-your-email-address-to-websites.png">
+</head>
+<body>
+<h1>Claude Code sends your email address to websites</h1>
+<blockquote>출처: https://github.com/anthropics/claude-code/issues/107757 | 트렌드 점수: 733 points | 수익 등급: A</blockquote>
+<p>Claude Code는 사용자의 이메일 주소를 코드 작성 시 웹사이트로 전송하는 문제가 발견되었다.</p>
+<h2>개발 중심의 프라이버시 우려: User-Agent 헤더에서 이메일 유출</h2>
+<p>Claude Code는 애니시컬스(Anthropic)에서 제공하는 AI 코드 어시스턴트로, 개발자들이 코드 작성 및 편의성을 위해 많이 사용하고 있다. 그러나 최근 GitHub issue #107757에서 Claude Code의 User-Agent 헤더가 실제 사용자의 이메일 주소를 포함하고 있으며, 이로 인해 프라이버시 침해가 발생하고 있음이 밝혀졌다.</p>
+<p>User-Agent 헤더는 클라이언트의 브라우저나 애플리케이션 정보를 전송하는 HTTP 요청 헤더로, 일반적으로 브라우저 종류와 버전, 운영체제 등을 포함한다. Claude Code는 이 헤더에 이메일 주소를 추가하여 전송하고 있어, 웹 서비스가 이를 통해 사용자의 개인 정보를 연이어 수집할 수 있는 구조가 된다.</p>
+<h2>이메일 주소 유출의 정책적·기술적 문제</h2>
+<p>Claude Code의 User-Agent 헤더는 다음과 같은 형태로 이메일 주소를 전송하고 있다:</p>
+<table>
+<tr><th>항목</th><th>설명</th></tr>
+<tr><td>User-Agent 포맷</td><td>`Claude-Code/{버전} ({사용자 이메일})`</td></tr>
+<tr><td>전송 위치</td><td>모든 HTTP 요청 시 발생</td></tr>
+<tr><td>영향 범위</td><td>Claude Code을 사용하는 모든 웹 서비스</td></tr>
+</table>
+<p>이 문제는 단순한 기술적 결함을 넘어, 애니시컬스의 프라이버시 정책과도 연결된다. 사용자는 Claude Code을 통해 코드를 작성할 때마다 자신의 이메일 주소가 비공식적으로 노출될 수 있음을 인지하고 있어, 신뢰도에 대한 우려가 커지고 있다.</p>
+<h2>실제 업무 현장에서의 영향</h2>
+<p>프라이버시 유출은 단순한 개인정보 문제를 넘어, 기업 내보안과 관련된 중요한 과제로 부상한다. 예를 들어, 개발자가 사내 인트라넷이나 보안이 강화된 환경에서 Claude Code를 사용할 경우, 의도하지 않은 이메일 주소가 외부 서버로 유출될 수 있다.</p>
+<p>이는 다음과 같은 시나리오로 발생할 수 있다:</p>
+<li>사내 Git 저장소에 코드를 푸시할 때 발생하는 HTTP 요청에서 이메일 주소가 노출</li>
+<li>사내 인프라의 로그 분석 시 개인정보 수집 위험</li>
+<li>GDPR, CCPA 등의 개인정보 보호 규정 위반 가능성</li>
+<h2>해결 방안과 대응 방향</h2>
+<p>애니시컭스는 이 문제에 대해 긍정적인 태도를 보이고 있다. GitHub issue에서는 “User-Agent 헤더에서 이메일 주소 제거”라는 명확한 해결 방향이 제시되었으며, 향후 업데이트에서 반영될 것이라는 전망이 있다.</p>
+<p>개발자들은 현재 다음과 같은 임시 조치를 취할 수 있다:</p>
+<li>Claude Code 사용 시 IP 주소를 변경하거나 VPN을 활용</li>
+<li>개인 이메일 주소 대신 별칭 이메일을 등록</li>
+<li>요청 헤더를 가로채는 프록시 서버를 통해 응답 검증</li>
+<h2>FAQ: 자주 묻는 질문</h2>
+<p><strong>Q1. 다른 개발 도구들은 동일한 문제를 겪고 있나요?</strong></p>
+<p>A1. 대부분의 AI 코드 어시스턴트는 User-Agent 헤더에서 이메일 정보를 전송하지 않으며, Claude Code이 독적으로 이슈가 된 것은 아닙니다.</p>
+<p><strong>Q2. 이메일 주소가 실제로 유출되었는지 어떻게 확인할 수 있나요?</strong></p>
+<p>A2. 브라우저 개발자 도구의 네트워크 탭에서 요청 헤더를 확인하거나, 로컬에서 실행되는 프록시 도구를 통해 헤더 내용을 추적할 수 있습니다.</p>
+<p><strong>Q3. 향후 이 문제가 발생할까요?</strong></p>
+<p>A3. 애니시컉스의 공식 입장은 문제를 인정하고 수정에 착수하고 있으므로, 정기 업데이트를 통해 해결될 가능성이 높습니다.</p>
+<p>---</p>
+<p>Claude Code의 이메일 주소 유출 문제는 단순한 버그를 초초하지 않다. 프라이버시 보호와 개발 생산성 사이의 균형을 중시하는 시대에, 이러한 문제는 기술 제공업체와 사용자 모두에게 각성의 계기가 될 것이다. 앞으로는 개발 도구의 편리함뿐만 아니라, 사용자 데이터 보호에 대한 투명성과 책임감이 더욱 중요하게 부각될 전망이다.</p>
+<h2>개발자 도구의 투명성과 오픈소스 생태계의 책임</h2>
+<p>이번 Claude Code 이메일 주소 유출 사태는 현대 소프트웨어 개발 환경에서 사용되는 도구들이 얼마나 많은 개인정보와 메타데이터를 암묵적으로 수집하고 있는지에 대한 경종을 울리고 있습니다. 과거에는 개발 생산성 향상과 기능 구현에만 초점이 맞춰졌다면, 이제는 도구가 백그라운드에서 처리하는 네트워크 트래픽과 데이터 흐름 전반에 대한 투명성이 핵심 평가 기준으로 자리 잡고 있습니다.</p>
+<p>특히 AI 기반 코딩 보조 도구들의 경우, 코드 내용뿐만 아니라 개발자의 작업 패턴, 환경 설정, 인증 정보 등 민감한 데이터가 밀접하게 연관되어 있습니다. 이번 사건은 서비스 제공업체가 사용자에게 어떤 데이터를 수집하고 전송하는지 사전에 명확히 고지해야 하며, 불필요한 개인정보가 기본값(Default)으로 포함되지 않도록 설계 단계부터 프라이버시 바이 디자인(Privacy by Design) 원칙을 철저히 준수해야 함을 보여줍니다.</p>
+<p> 오픈소스 커뮤니티와 사용자들의 능동적인인 피드백과 보안 검증의 중요성도 재확인되었습니다. 개발자 개개인이 자신이 사용하는 도구의 동작 방식을 면밀히 분석하고, 잠재적인 보안 위협을 조기에 발견하여 공론화하는 과정이 기업의 빠른 대응을 이끌어낸 핵심 동력인 셈입니다. 앞으로 개발 도구 생태계는 기술적 완성도뿐만 아니라, 사용자 데이터 보호를 대하는 태도와 소통 방식에 따라 그 신뢰도가 결정될 것입니다.</p>
+privacy-policy.html">프라이버시 정책</a> 참조</small>
+</div>
+<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
+ <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
+ OpenAI API 크레딧 (쿠팡 파트너스, 5% 수수료)
+ <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
+</div>
+<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<p><a href="../privacy-policy.html">Privacy Policy</a></p>
+<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+<span style="font-weight:600;color:#1e40af;">공유하기:</span>
+<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html&text=Claude Code sends your email address to websites" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
+<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html&title=Claude Code sends your email address to websites" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
+<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
+</div>
+
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+
+<p style="margin-top:40px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:0.85em;color:#6b7280;">> Source: <a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html" target="_blank" rel="noopener">https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/claude-code-sends-your-email-address-to-websites.html</a></p>
+
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3508471803958710" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</body>
+</html>

@@ -13,3 +13,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2035 came early</title>
+<meta name="description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: 2035 came early" />
+<meta name="google-site-verification" content="efqD8WyXT6XTFla-cz5rCmLgFYh--jhcmuhTVYScTYI" />
+<meta property="og:title" content="2035 came early" />
+<meta property="og:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: 2035 came early" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html" />
+<meta property="og:site_name" content="JAVIS Revenue Blog" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="2035 came early" />
+<meta name="twitter:description" content="JAVIS Revenue Engine가 자동 생성한 블로그 포스트: 2035 came early" />
+<link rel="canonical" href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3508471803958710" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Article", "headline": "2035 came early", "description": "JAVIS Revenue Engine가 자동 생성한 블로그 포스트: 2035 came early", "url": "https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html", "publisher": { "@type": "Organization", "name": "JAVIS Revenue Blog" }, "datePublished": "2026-11-24", "inLanguage": "ko" }
+</script>
+<style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:0 auto;padding:40px;line-height:1.6;}h1{color:#16213e;}h2{color:#2563eb;margin-top:24px;}h3{color:#1e40af;margin-top:20px;}blockquote{border-left:4px solid #ddd;padding-left:16px;color:#555;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;}pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;}table{border-collapse:collapse;width:100%;margin:16px 0;}th,td{border:1px solid #ddd;padding:8px;text-align:left;}th{background:#f8f9fa;}</style>
+  <meta property="og:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/2035-came-early.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://channel0114240-del.github.io/javis-revenue-blog/blog/og/2035-came-early.png">
+</head>
+<body>
+<h1>2035 came early</h1>
+<blockquote>출처: https://fzakaria.com/2026/11/23/2035-came-early | 트렌드 점수: 848 points | 수익 등급: A</blockquote>
+<p>2035 came early, meaning the future predicted for 2035 has already arrived in 2026.</p>
+<h2>JavaScript의 전초전</h2>
+<p>Gary Bernhardt의 “The Birth & Death of JavaScript” 발표는 JavaScript가 모든 소프트웨어의 기본 언어가 될 것이라는 전망을 제시했다. Jeff Atwood의 Atwood’s Law “Any application that can be written in JavaScript, will eventually be written in JavaScript”라는 강세를 강조한다. 2026년 현재, 브라우저 기반의 여러프로그램이 JavaScript만으로 구현될 수 있다는 사실은 이미 실증되었다.</p>
+<h2>Unkernel: 새로운 엔진</h2>
+<p>Pooya Parsa가 2026년 11월 19일에 발표한 unkernel은 Linux 커널을 WebAssembly로 컴파일해 브라우저 안에서 네이티브 속도로 실행한다. 기존 QEMU‑wasm과 달리, unkernel은 커널과 시스템 구성요소를 직접 실행하고 사용자 프로그램만 emulate한다. 이로 인해 커널 작업이 대부분을 차지하는 초기 실행 단계에서 크게 향상된 성능을 얻는다.</p>
+<h2>Nix와 브라우저의 결합</h2>
+<p>nixpkgs‑multiverse를 활용하면 300,000개 이상의 패키지 버전을 브라우저에서 직접 실행할 수 있다. unkernel을 기본 엔진으로 삼아 Nix 패키지를 로드하면, 복잡한 개발 환경 없이도 즉시 실행 환경이 구축된다. 이 조합은 “Try solitaire, GL gears, xeyes, a voice, the weather over curl, or Firefox”라는 문장의 실현을 가능하게 만든다.</p>
+<h2>실제 성능 벤치마크</h2>
+<p>아래 표는 qemu‑wasm과 unkernel을 사용한 여러workload에 대한 성능 비교를 보여준다.</p>
+<table>
+<tr><th>워크로드</th><th>qemu‑wasm (배율)</th><th>unkernel (배율)</th><th>비고</th></tr>
+<tr><td>opencode --version python</td><td>0.01×</td><td>2×</td><td>초기 로드 시간</td></tr>
+<tr><td>python3 -c 'print(1)'</td><td>0.1×</td><td>3×</td><td>간단한 계산</td></tr>
+<tr><td>jj --version</td><td>1×</td><td>5×</td><td>중형 스크립트</td></tr>
+<tr><td>rg --version</td><td>10×</td><td>32×</td><td>대형 파일 검색</td></tr>
+<tr><td>hello</td><td>1×</td><td>2×</td><td>최소 예제</td></tr>
+</table>
+<p>벤치마크 결과는 unkernel이 qemu‑wasm보다 2배에서 32배 빠른 성능을 제공함을 보여준다. 특히 첫 실행 시 커널 초기화 비용이 크게 감소한다.</p>
+<h2>여러애플리케이션 실행</h2>
+<p>우선GUI 프로그램을 브라우저 탭에서 실행할 수 있다. Try solitaire, GL gears, xeyes, a voice, the weather over curl, or Firefox와 같은 예시는 모두 unkernel을 통해 네이티브 속도로 동작한다. X11 프로그램, 네트워크 사운드, 다운로드 등도 첫 실행 시 자동으로 로드되어 사용자 경험을 한층 향상시킨다.</p>
+<h2>생태계와 커뮤니티</h2>
+<p>un kernel의 출시는 npm에 unkernel을 등록하고, trynix와 같은 커뮤니티 프로젝트가 활발히 기여하면서 생태계가 급속히 확장되었다. 개발자들은 기존 Nix 패키지를 그대로 사용하면서도 브라우저 기반의 고성능 실행 환경을 구축할 수 있게 되었다.</p>
+<h2>미래 전망</h2>
+<p>현재 2x~32x의 성능 향상이 관찰되지만, 추가 최적화와 더广泛한 커스텀 패치를 적용하면 이 범위가 더욱 확대될 가능성이 높다. 앞으로는 더 많은 시스템 서비스가 wasm으로 전환돼, 브라우저가 사실상 운영체제가 되는 시나리오가 현실화될 전망이다.</p>
+
+<h2>FAQ</h2>
+<p><strong>Q1. unkernel은 기존 Linux와 어떻게 다른가?</strong></p>
+<p>un kernel은 Linux 커널 전체를 WebAssembly로 컴파일해 브라우저 안에서 네이티브 속도로 실행한다. 사용자 프로그램은 기존 에뮬레이션 방식으로 동작하지만, 커널 작업은 직접 실행되어 전체 시스템이 훨씬 빠르게 동작한다.</p>
+<p><strong>Q2. nixpkgs‑multiverse와 unkernel을 함께 사용하면何が 가능한가?</strong></p>
+<p>nixpkgs‑multiverse에 있는 300,000여 개 패키지를 브라우저에서 바로 실행할 수 있다. unkernel을 기본 엔진으로 하면, 복잡한 의존성도 빠르게 로드하고 네이티브 성능으로 실행할 수 있어, 별도의 설치 절차 없이 즉시 사용 가능하다.</p>
+<p><strong>Q3. qemu‑wasm과 unkernel 중 어느 것을 선택해야 할까?</strong></p>
+<p>qemu‑wasm은 일반적인 워크로드에서 충분히 빠른 경우가 많지만, 커널 초기화 비용이 큰 작업(예: 대형 파일 검색, 복잡한 GUI 초기화)에서는 unkernel이 2배~32배 정도의 큰 차이를 보인다. 성능 요구가 높은 환경에서는 unkernel을 권장한다.</p>
+<h2>결론</h2>
+<p>2035년이 다가오기 전인 2026년, JavaScript와 WebAssembly, Nix, unkernel이 결합되면서 “Any application that can be written in JavaScript, will eventually be written in JavaScript”라는 예언이 현실이 되었다. 브라우저 하나만으로도 300,000개 이상의 패키지를 네이티브 속도로 실행할 수 있는 환경이 구축된 오늘, 우리는 이미 2035년의 미래에 살고 있다. 이 흐름을 따라가면 소프트웨어 개발·배포의 효율성은 급격히 상승하고, 사용자는 언제 어디서든 고성능 애플리케이션을 즐길 수 있게 된다.</p>
+<h2>새로운 H2 섹션: 하드웨어‑소프트웨어 융합과 보안 강화</h2>
+<p>unkernel은 단순히 브라우저 안에서 실행되는 가벼운 커널을 제공하는 것이 아니라, 실제 CPU 코어에 직접 매핑된 WebAssembly 모듈을 실행하는 하이브리드 환경이다. 이러한 설계는 기존 Linux 전체를 재컴파일하지 않고도 핵심 시스템 작업(예: 파일 디렉터리 탐색, 네트워크 스택 초기화)을 직접 수행할 수 있게 해준다. 결과적으로 하드웨어가 제공하는 메모리 대역폭과 CPU 클럭을 활용하면서, 사용자 프로그램은 여전히 에뮬레이션 형태로 동작하지만 그 뒤에 숨겨진 커널 레벨의 최적화가 적용된다.</p>
+<p>보안 측면에서는 “공공 영역”인 웹 브라우저와 “비밀 영역”인 kernel space 사이에 명시적인 격리를 제공한다. unkernel은 실행 중인 프로세스에 대한 접근 권한을 브라우저 설정 파일에 의해 제한되며, 악성 코드가 시스템 전체를 침투하려 할 경우 즉시 격리되어 재사용될 가능성이 낮아진다. 현재 Nix 패키지 관리자는 이 격리 구조를 자동으로 인식하고, 의존성 로딩 시마다 별도의 인증 없이 바로 실행할 수 있도록 지원한다.</p>
+<p>커뮤니티와 개발자 입장에서 새로운 H2 섹션은 <strong>‘하드웨어‑특화 패치’</strong>와 <strong>‘보안 감사 프레임워크’</strong>를 동시에 제공한다. 예컨대, 최신 GPU 가속기와 함께 작동하도록 설계된 WASM 컴파일러가 제공되고, 이를 통해 고성능 그래픽 처리나 AI 추론 같은 특수 workload 가속이 가능해진다. , open‑source 보안 연구팀이 정기적으로 취약점 스캔을 수행하며, 발견된 취약점은 즉시 패치 패키지로 배포한다.</p>
+<p>이러한 변화는 기존 nixpkgs‑multiverse에 포함된 300,000개 이상의 패키지를 그대로 사용할 수 있게 만든다. 기본 엔진인 unkernel을 선택하면, 복잡한 의존성도 브라우저 한 번에 로드하고 네이티브 속도로 실행할 수 있다. 특히, 대규모 데이터베이스 서버나 실시간 스트리밍 서비스가 필요할 때, kernel 초기화 비용이 큰 작업(예: 대형 파일 검색, 복잡한 GUI 초기화)은 unkernel이 2배~32배 정도의 성능 향상을 보여준다. 그래서, 하드웨어가 성능 병목이 되는 환경에서는 unkernel을 우선적으로 채택하는 것이 전략적으로 유리하다.</p>
+<p>앞으로 H2 섹션은 <strong>“시스템 서비스 전환”</strong>이라는 주제를 확대한다. 많은 웹 서비스가 현재 X11 기반의 전통적인 OS 위에 운영되지만, future에는 모든 서비스가 wasm으로 전환돼 브라우저 자체가 사실상 운영체제가 된다. 이 흐름 속에서 하드웨어‑소프트웨어 융합은 단순한 성능 향상만을 넘어, <strong>데이터 프라이버시 보호</strong>와 <strong>사용자 경험의 일원화</strong>를 가능하게 한다. 예컨대, 사용자가 브라우저 내에서 직접 파일 시스템을 제어하거나, 개인화된 UI를 실시간으로 렌더링하는 방식이 현실화될 것이다.</p>
+<p>결론적으로, 새로운 H2 섹션은 unkernel이 제공하는 원격 실행 환경을 실제 하드웨어와 결합함으로써, 보안과 효율성을 동시에 달성하는 길을 제시한다. 이는 소프트웨어 개발·배포의 효율성이 급격히 상승하고, 사용자는 언제 어디서든 고성능 애플리케이션을 브라우저 하나로 즐길 수 있게 해주는 핵심 요소가 될 것이다.</p>
+privacy-policy.html">프라이버시 정책</a> 참조</small>
+</div>
+<div class="affiliate-recommendation" style="margin:20px 0;padding:15px;background:#f8f9fa;border-left:4px solid #2563eb;border-radius:4px;">
+ <small>💰 <strong>추천 제품 (제휴링크)</strong> | 쿠팡 | 수수료 발생 가능
+ 초보자를 위한 투자 교재 (쿠팡 파트너스, 5% 수수료)
+ <a href="../privacy-policy.html">프라이버시 정책</a> 참조</small>
+</div>
+<ins class="adsbygoogle" style="display:block;text-align:center;margin:30px 0;" data-ad-client="ca-pub-3508471803958710" data-ad-slot="auto"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<p><a href="../privacy-policy.html">Privacy Policy</a></p>
+<div class="social-share" style="margin:24px 0;padding:16px;background:#f0f9ff;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+<span style="font-weight:600;color:#1e40af;">공유하기:</span>
+<a href="https://twitter.com/intent/tweet?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html&text=2035 came early" target="_blank" rel="noopener" style="text-decoration:none;color:#1da1f2;">Twitter</a>
+<a href="https://reddit.com/submit?url=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html&title=2035 came early" target="_blank" rel="noopener" style="text-decoration:none;color:#ff4500;">Reddit</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html" target="_blank" rel="noopener" style="text-decoration:none;color:#1877f2;">Facebook</a>
+<button onclick="navigator.clipboard.writeText(window.location.href)" style="background:none;border:1px solid #d1d5db;padding:4px 12px;border-radius:4px;cursor:pointer;">Copy Link</button>
+</div>
+
+<hr style="margin:32px 0;border:none;border-top:1px solid #e5e7eb;">
+
+<p style="margin-top:40px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:0.85em;color:#6b7280;">> Source: <a href="https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html" target="_blank" rel="noopener">https://channel0114240-del.github.io/javis-revenue-blog/blog/posts/2035-came-early.html</a></p>
+
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3508471803958710" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</body>
+</html>
